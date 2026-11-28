@@ -11,6 +11,10 @@ git pull --ff-only
 echo "==> build and start"
 docker compose up -d --build --wait
 
+echo "==> recreate nginx (pick up fresh config files)"
+docker compose up -d --force-recreate --no-deps --wait nginx
+
+
 echo "==> remove old images"
 docker image prune -f
 
