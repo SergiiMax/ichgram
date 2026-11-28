@@ -5,13 +5,20 @@ interface ApiErrorBody {
   };
 }
 
+function getErrorBody(error: unknown): ApiErrorBody | undefined {
+  if (typeof error === 'object' && error !== null && 'data' in error) {
+    return error.data as ApiErrorBody | undefined;
+  }
+  return undefined;
+}
+
 export function getErrorMessage(
   error: unknown,
   fallback = 'Something went wrong. Please try again.',
 ) {
-  if (typeof error === 'object' && error !== null && 'data' in error) {
-    const body = error.data as ApiErrorBody | undefined;
-    return body?.error?.message ?? fallback;
-  }
-  return fallback;
+  return getErrorBody(error)?.error?.message ?? fallback;
+}
+
+export function getErrorCode(error: unknown) {
+  return getErrorBody(error)?.error?.code;
 }
