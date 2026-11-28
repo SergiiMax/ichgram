@@ -16,6 +16,6 @@ docker image prune -f
 
 echo "==> status"
 docker compose ps
-curl -fsS https://ichgram.duckdns.org/api/v1/health
+curl -fsS https://ichgram-social.duckdns.org/api/v1/health
 echo
 echo "==> deploy done"
