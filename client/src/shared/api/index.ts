@@ -1,2 +1,2 @@
 export { baseApi } from './baseApi';
-export { getErrorMessage } from './getErrorMessage';
+export { getErrorCode, getErrorMessage } from './getErrorMessage';
