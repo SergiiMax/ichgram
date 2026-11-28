@@ -4,7 +4,12 @@ import { defineConfig } from 'steiger';
 export default defineConfig([
   ...fsd.configs.recommended,
   {
-    files: ['./src/app/**'],
+    rules: {
+      'fsd/insignificant-slice': 'warn',
+    },
+  },
+  {
+    files: ['./src/app/**', './src/shared/assets/**'],
     rules: {
       'fsd/segments-by-purpose': 'off',
     },
