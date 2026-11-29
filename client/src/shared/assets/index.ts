@@ -1,3 +1,14 @@
 export { default as logoImage } from './logo.png';
 export { default as phonesImage } from './phones.webp';
 export { default as lockImage } from './lock.svg';
+export { default as createIcon } from './icons/create.svg';
+export { default as exploreIcon } from './icons/explore.svg';
+export { default as exploreActiveIcon } from './icons/explore_active.svg';
+export { default as homeIcon } from './icons/home.svg';
+export { default as homeActiveIcon } from './icons/home_active.svg';
+export { default as messagesIcon } from './icons/messages.svg';
+export { default as messagesActiveIcon } from './icons/messages_active.svg';
+export { default as notificationsIcon } from './icons/notifications.svg';
+export { default as notificationsActiveIcon } from './icons/notifications_active.svg';
+export { default as searchIcon } from './icons/search.svg';
+export { default as searchActiveIcon } from './icons/search_active.svg';

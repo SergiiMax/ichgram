@@ -4,11 +4,19 @@ import { generatePath, NavLink, Outlet } from 'react-router';
 import { useGetMeQuery } from '@/entities/viewer';
 import { cn } from '@/shared/lib';
 import { Avatar } from '@/shared/ui';
+import {
+  exploreActiveIcon,
+  exploreIcon,
+  homeActiveIcon,
+  homeIcon,
+  messagesActiveIcon,
+  messagesIcon,
+} from '@/shared/assets';
 
 const NAV_ITEMS = [
-  { to: ROUTES.homepage, label: 'Home' },
-  { to: ROUTES.explore, label: 'Explore' },
-  { to: ROUTES.messages, label: 'Messages' },
+  { to: ROUTES.homepage, label: 'Home', icon: homeIcon, activeIcon: homeActiveIcon },
+  { to: ROUTES.explore, label: 'Explore', icon: exploreIcon, activeIcon: exploreActiveIcon },
+  { to: ROUTES.messages, label: 'Messages', icon: messagesIcon, activeIcon: messagesActiveIcon },
 ];
 
 export function AppLayout() {
@@ -22,9 +30,14 @@ export function AppLayout() {
             key={item.to}
             to={item.to}
             end={item.to === ROUTES.homepage}
-            className={({ isActive }) => (isActive ? 'font-bold' : '')}
+            className={({ isActive }) => cn('flex items-center gap-3', isActive && 'font-bold')}
           >
-            {item.label}
+            {({ isActive }) => (
+              <>
+                <img src={isActive ? item.activeIcon : item.icon} alt="" width={24} height={24} />
+                {item.label}
+              </>
+            )}
           </NavLink>
         ))}
         {me && (
