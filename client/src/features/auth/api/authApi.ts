@@ -13,6 +13,11 @@ export interface RegisterRequest {
   password: string;
 }
 
+export interface ResetPasswordRequest {
+  token: string;
+  password: string;
+}
+
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     login: build.mutation<CurrentUser, LoginRequest>({
@@ -35,7 +40,21 @@ export const authApi = baseApi.injectEndpoints({
         }
       },
     }),
+    forgotPassword: build.mutation<string, { login: string }>({
+      query: (body) => ({ url: '/auth/forgot-password', method: 'POST', body }),
+      transformResponse: (response: { message: string }) => response.message,
+    }),
+    resetPassword: build.mutation<string, ResetPasswordRequest>({
+      query: (body) => ({ url: '/auth/reset-password', method: 'POST', body }),
+      transformResponse: (response: { message: string }) => response.message,
+    }),
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useLogoutMutation } = authApi;
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useLogoutMutation,
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
+} = authApi;

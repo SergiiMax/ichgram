@@ -15,6 +15,7 @@ import { PostPage } from '@/pages/post';
 import { NotFoundPage } from '@/pages/not-found';
 import { RequireAuth } from './guards/RequireAuth';
 import { RedirectIfAuth } from './guards/RedirectIfAuth';
+import { RecoveryLayout } from '../layouts/RecoveryLayout';
 
 export const router = createBrowserRouter([
   {
@@ -25,12 +26,21 @@ export const router = createBrowserRouter([
         children: [
           { path: ROUTES.login, element: <LoginPage /> },
           { path: ROUTES.register, element: <RegisterPage /> },
-          { path: ROUTES.forgotPassword, element: <ForgotPasswordPage /> },
         ],
+      },
+    ],
+  },
+  {
+    element: <RecoveryLayout />,
+    children: [
+      {
+        element: <RedirectIfAuth />,
+        children: [{ path: ROUTES.forgotPassword, element: <ForgotPasswordPage /> }],
       },
       { path: ROUTES.resetPassword, element: <ResetPasswordPage /> },
     ],
   },
+
   {
     element: <RequireAuth />,
     children: [
