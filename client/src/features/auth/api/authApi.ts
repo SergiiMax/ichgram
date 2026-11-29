@@ -27,6 +27,13 @@ export const authApi = baseApi.injectEndpoints({
     }),
     logout: build.mutation<void, void>({
       query: () => ({ url: '/auth/logout', method: 'POST' }),
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+        } finally {
+          dispatch(baseApi.util.resetApiState());
+        }
+      },
     }),
   }),
 });

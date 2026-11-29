@@ -1,3 +1,4 @@
+import { LogoutButton } from '@/features/auth';
 import { ROUTES } from '@/shared/config';
 import { generatePath, NavLink, Outlet } from 'react-router';
 
@@ -22,6 +23,7 @@ export function AppLayout() {
             {item.label}
           </NavLink>
         ))}
+        <LogoutButton className="mt-auto" />
       </nav>
       <div className="flex min-w-0 flex-1 flex-col">
         <main className="flex-1 p-4">
