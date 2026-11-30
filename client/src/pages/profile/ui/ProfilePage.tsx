@@ -2,6 +2,7 @@ import { useParams } from 'react-router';
 import { useGetProfileQuery } from '@/entities/user';
 import { getErrorCode } from '@/shared/api';
 import { PageContainer, Spinner } from '@/shared/ui';
+import { ProfileHeader } from '@/widgets/profile-header';
 
 export function ProfilePage() {
   const { username = '' } = useParams();
@@ -28,7 +29,7 @@ export function ProfilePage() {
 
   return (
     <PageContainer size="profile">
-      <pre className="text-xs">{JSON.stringify(profile, null, 2)}</pre>
+      <ProfileHeader profile={profile} />
     </PageContainer>
   );
 }
