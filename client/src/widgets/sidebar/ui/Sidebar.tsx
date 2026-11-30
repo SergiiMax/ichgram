@@ -95,7 +95,7 @@ export function Sidebar() {
         {me && (
           <NavLink
             to={generatePath(ROUTES.profile, { username: me.username })}
-            className={({ isActive }) => cn(ITEM_CLASSES, 'mt-8', isActive && 'font-bold')}
+            className={({ isActive }) => cn(ITEM_CLASSES, 'mt-10', isActive && 'font-bold')}
           >
             <Avatar src={me.avatarUrl} username={me.username} size={24} />
             Profile
