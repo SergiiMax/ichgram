@@ -1,60 +1,102 @@
 import { createBrowserRouter } from 'react-router';
-import { AuthLayout } from '../layouts/AuthLayout';
 import { ROUTES } from '@/shared/config';
-import { LoginPage } from '@/pages/login';
-import { RegisterPage } from '@/pages/register';
-import { ForgotPasswordPage } from '@/pages/forgot-password';
-import { ResetPasswordPage } from '@/pages/reset-password';
+import { Spinner } from '@/shared/ui';
 import { AppLayout } from '../layouts/AppLayout';
-import { HomePage } from '@/pages/homepage';
-import { ExplorePage } from '@/pages/explore';
-import { MessagesPage } from '@/pages/messages';
-import { ProfilePage } from '@/pages/profile';
-import { EditProfilePage } from '@/pages/edit-profile';
-import { PostPage } from '@/pages/post';
-import { NotFoundPage } from '@/pages/not-found';
-import { RequireAuth } from './guards/RequireAuth';
-import { RedirectIfAuth } from './guards/RedirectIfAuth';
+import { AuthLayout } from '../layouts/AuthLayout';
 import { RecoveryLayout } from '../layouts/RecoveryLayout';
+import { RedirectIfAuth } from './guards/RedirectIfAuth';
+import { RequireAuth } from './guards/RequireAuth';
+
+const fallback = (
+  <div className="flex min-h-dvh items-center justify-center">
+    <Spinner />
+  </div>
+);
 
 export const router = createBrowserRouter([
   {
     element: <AuthLayout />,
+    hydrateFallbackElement: fallback,
     children: [
       {
         element: <RedirectIfAuth />,
         children: [
-          { path: ROUTES.login, element: <LoginPage /> },
-          { path: ROUTES.register, element: <RegisterPage /> },
+          {
+            path: ROUTES.login,
+            lazy: async () => ({ Component: (await import('@/pages/login')).LoginPage }),
+          },
+          {
+            path: ROUTES.register,
+            lazy: async () => ({ Component: (await import('@/pages/register')).RegisterPage }),
+          },
         ],
       },
     ],
   },
   {
     element: <RecoveryLayout />,
+    hydrateFallbackElement: fallback,
     children: [
       {
         element: <RedirectIfAuth />,
-        children: [{ path: ROUTES.forgotPassword, element: <ForgotPasswordPage /> }],
+        children: [
+          {
+            path: ROUTES.forgotPassword,
+            lazy: async () => ({
+              Component: (await import('@/pages/forgot-password')).ForgotPasswordPage,
+            }),
+          },
+        ],
       },
-      { path: ROUTES.resetPassword, element: <ResetPasswordPage /> },
+      {
+        path: ROUTES.resetPassword,
+        lazy: async () => ({
+          Component: (await import('@/pages/reset-password')).ResetPasswordPage,
+        }),
+      },
     ],
   },
-
   {
     element: <RequireAuth />,
+    hydrateFallbackElement: fallback,
     children: [
       {
         element: <AppLayout />,
         children: [
-          { path: ROUTES.homepage, element: <HomePage /> },
-          { path: ROUTES.explore, element: <ExplorePage /> },
-          { path: ROUTES.messages, element: <MessagesPage /> },
-          { path: ROUTES.conversation, element: <MessagesPage /> },
-          { path: ROUTES.profile, element: <ProfilePage /> },
-          { path: ROUTES.editProfile, element: <EditProfilePage /> },
-          { path: ROUTES.post, element: <PostPage /> },
-          { path: '*', element: <NotFoundPage /> },
+          {
+            path: ROUTES.homepage,
+            lazy: async () => ({ Component: (await import('@/pages/homepage')).HomePage }),
+          },
+          {
+            path: ROUTES.explore,
+            lazy: async () => ({ Component: (await import('@/pages/explore')).ExplorePage }),
+          },
+          {
+            path: ROUTES.messages,
+            lazy: async () => ({ Component: (await import('@/pages/messages')).MessagesPage }),
+          },
+          {
+            path: ROUTES.conversation,
+            lazy: async () => ({ Component: (await import('@/pages/messages')).MessagesPage }),
+          },
+          {
+            path: ROUTES.profile,
+            lazy: async () => ({ Component: (await import('@/pages/profile')).ProfilePage }),
+          },
+          {
+            path: ROUTES.editProfile,
+            lazy: async () => ({
+              Component: (await import('@/pages/edit-profile')).EditProfilePage,
+            }),
+          },
+          {
+            path: ROUTES.post,
+            lazy: async () => ({ Component: (await import('@/pages/post')).PostPage }),
+          },
+          {
+            path: '*',
+            lazy: async () => ({ Component: (await import('@/pages/not-found')).NotFoundPage }),
+          },
         ],
       },
     ],
