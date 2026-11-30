@@ -5,3 +5,4 @@ export { SidePanel } from './SidePanel';
 export { Spinner } from './Spinner';
 export { Card } from './Card';
 export { Avatar } from './Avatar';
+export { buttonClasses } from './buttonClasses';
