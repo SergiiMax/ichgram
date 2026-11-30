@@ -1,12 +1,34 @@
 import { useParams } from 'react-router';
-import { PageContainer } from '@/shared/ui';
+import { useGetProfileQuery } from '@/entities/user';
+import { getErrorCode } from '@/shared/api';
+import { PageContainer, Spinner } from '@/shared/ui';
 
 export function ProfilePage() {
-  const { username } = useParams();
+  const { username = '' } = useParams();
+  const { data: profile, isLoading, error } = useGetProfileQuery(username);
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-16">
+        <Spinner />
+      </div>
+    );
+  }
+
+  if (!profile) {
+    const notFound = getErrorCode(error) === 'USER_NOT_FOUND';
+    return (
+      <PageContainer size="profile" className="py-16 text-center">
+        <h1 className="text-xl font-semibold">
+          {notFound ? "Sorry, this page isn't available." : 'Something went wrong.'}
+        </h1>
+      </PageContainer>
+    );
+  }
 
   return (
     <PageContainer size="profile">
-      <h1 className="text-xl font-semibold">Profile: {username}</h1>
+      <pre className="text-xs">{JSON.stringify(profile, null, 2)}</pre>
     </PageContainer>
   );
 }
