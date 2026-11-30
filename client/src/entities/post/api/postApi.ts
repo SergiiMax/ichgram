@@ -1,0 +1,22 @@
+import { baseApi } from '@/shared/api';
+import type { PostsPage } from '../model/types';
+
+const PAGE_SIZE = 12;
+
+export const postApi = baseApi.injectEndpoints({
+  endpoints: (build) => ({
+    getUserPosts: build.infiniteQuery<PostsPage, string, string | null>({
+      infiniteQueryOptions: {
+        initialPageParam: null,
+        getNextPageParam: (lastPage) => lastPage.nextCursor,
+      },
+      query: ({ queryArg: username, pageParam: cursor }) => ({
+        url: `/users/${encodeURIComponent(username)}/posts`,
+        params: cursor ? { limit: PAGE_SIZE, cursor } : { limit: PAGE_SIZE },
+      }),
+      providesTags: (_result, _error, username) => [{ type: 'UserPosts', id: username }],
+    }),
+  }),
+});
+
+export const { useGetUserPostsInfiniteQuery } = postApi;
