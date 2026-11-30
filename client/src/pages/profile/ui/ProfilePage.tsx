@@ -3,6 +3,7 @@ import { useGetProfileQuery } from '@/entities/user';
 import { getErrorCode } from '@/shared/api';
 import { PageContainer, Spinner } from '@/shared/ui';
 import { ProfileHeader } from '@/widgets/profile-header';
+import { PostsGrid } from '@/widgets/posts-grid';
 
 export function ProfilePage() {
   const { username = '' } = useParams();
@@ -30,6 +31,9 @@ export function ProfilePage() {
   return (
     <PageContainer size="profile">
       <ProfileHeader profile={profile} />
+      <div className="mt-4 md:mt-19">
+        <PostsGrid username={profile.username} />
+      </div>
     </PageContainer>
   );
 }
