@@ -5,6 +5,7 @@ import { LogoutButton } from '@/features/auth';
 import {
   createIcon,
   logoImage,
+  logoutIcon,
   notificationsActiveIcon,
   notificationsIcon,
   searchActiveIcon,
@@ -20,17 +21,21 @@ const ITEM_CLASSES =
   'flex h-12 items-center gap-4 rounded-lg px-3 text-base transition-colors hover:bg-surface-muted';
 const LABEL_CLASSES = 'hidden lg:inline';
 
-function SidebarLink({ to, label, icon, activeIcon }: NavLinkItem) {
+interface SidebarLinkProps extends NavLinkItem {
+  forceInactive: boolean;
+}
+
+function SidebarLink({ to, label, icon, activeIcon, forceInactive }: SidebarLinkProps) {
   return (
     <NavLink
       to={to}
       end={to === ROUTES.homepage}
       aria-label={label}
-      className={({ isActive }) => cn(ITEM_CLASSES, isActive && 'font-bold')}
+      className={({ isActive }) => cn(ITEM_CLASSES, isActive && !forceInactive && 'font-bold')}
     >
       {({ isActive }) => (
         <>
-          <img src={isActive ? activeIcon : icon} alt="" width={24} height={24} />
+          <img src={isActive && !forceInactive ? activeIcon : icon} alt="" width={24} height={24} />
           <span className={LABEL_CLASSES}>{label}</span>
         </>
       )}
@@ -64,6 +69,7 @@ export function Sidebar() {
   const { data: me } = useGetMeQuery();
   const openPanel = useSelector(selectOpenPanel);
   const dispatch = useDispatch();
+  const isPanelOpen = openPanel !== null;
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-sidebar-narrow shrink-0 flex-col border-r border-border px-3 pt-7 pb-6 md:flex lg:w-sidebar">
@@ -71,7 +77,7 @@ export function Sidebar() {
         <img src={logoImage} alt="ICHgram" width={97} height={55} />
       </Link>
       <nav className="flex flex-1 flex-col gap-2">
-        <SidebarLink {...HOME_LINK} />
+        <SidebarLink {...HOME_LINK} forceInactive={isPanelOpen} />
         <SidebarButton
           label="Search"
           icon={searchIcon}
@@ -79,8 +85,8 @@ export function Sidebar() {
           isActive={openPanel === 'search'}
           onClick={() => dispatch(panelToggled('search'))}
         />
-        <SidebarLink {...EXPLORE_LINK} />
-        <SidebarLink {...MESSAGES_LINK} />
+        <SidebarLink {...EXPLORE_LINK} forceInactive={isPanelOpen} />
+        <SidebarLink {...MESSAGES_LINK} forceInactive={isPanelOpen} />
         <SidebarButton
           label="Notifications"
           icon={notificationsIcon}
@@ -93,13 +99,18 @@ export function Sidebar() {
           <NavLink
             to={generatePath(ROUTES.profile, { username: me.username })}
             aria-label="Profile"
-            className={({ isActive }) => cn(ITEM_CLASSES, 'mt-10', isActive && 'font-bold')}
+            className={({ isActive }) =>
+              cn(ITEM_CLASSES, 'mt-10', isActive && !isPanelOpen && 'font-bold')
+            }
           >
             <Avatar src={me.avatarUrl} username={me.username} size={24} />
             <span className={LABEL_CLASSES}>Profile</span>
           </NavLink>
         )}
-        <LogoutButton className={cn(ITEM_CLASSES, 'mt-auto hidden w-full lg:flex')} />
+        <LogoutButton className={cn(ITEM_CLASSES, 'mt-auto w-full')}>
+          <img src={logoutIcon} alt="" width={24} height={24} />
+          <span className={LABEL_CLASSES}>Log out</span>
+        </LogoutButton>
       </nav>
     </aside>
   );
