@@ -8,6 +8,7 @@ import { ProfileBio } from './ProfileBio';
 import { FollowButton } from '@/features/follow';
 import { FollowListModal } from './FollowListModal';
 import { useState } from 'react';
+import { LogoutButton } from '@/features/auth';
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -53,12 +54,15 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
         <h1 className="truncate text-lg">{profile.username}</h1>
         <div className="flex w-full gap-2 md:w-auto">
           {profile.isMe ? (
-            <Link
-              to={ROUTES.editProfile}
-              className={buttonClasses('secondary', 'flex-1 md:w-42 md:flex-none')}
-            >
-              Edit profile
-            </Link>
+            <>
+              <Link
+                to={ROUTES.editProfile}
+                className={buttonClasses('secondary', 'flex-1 md:w-42 md:flex-none')}
+              >
+                Edit profile
+              </Link>
+              <LogoutButton className={buttonClasses('secondary', 'flex-1 md:hidden')} />
+            </>
           ) : (
             <>
               <FollowButton
