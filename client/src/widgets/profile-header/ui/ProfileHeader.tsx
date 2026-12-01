@@ -2,9 +2,10 @@ import { Link } from 'react-router';
 import { ProfileAvatar, type Profile } from '@/entities/user';
 import { ROUTES } from '@/shared/config';
 import { formatCount } from '@/shared/lib';
-import { Button, buttonClasses } from '@/shared/ui';
+import { buttonClasses } from '@/shared/ui';
 import { linkIcon } from '@/shared/assets';
 import { ProfileBio } from './ProfileBio';
+import { FollowButton } from '@/features/follow';
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -50,12 +51,12 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
             </Link>
           ) : (
             <>
-              <Button
-                variant={profile.isFollowing ? 'secondary' : 'primary'}
+              <FollowButton
+                username={profile.username}
+                isFollowing={profile.isFollowing}
                 className="flex-1 md:w-33 md:flex-none"
-              >
-                {profile.isFollowing ? 'Following' : 'Follow'}
-              </Button>
+              />
+
               <Link
                 to={ROUTES.messages}
                 className={buttonClasses('secondary', 'flex-1 md:w-47 md:flex-none')}

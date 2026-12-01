@@ -6,7 +6,10 @@ export const userApi = baseApi.injectEndpoints({
     getProfile: build.query<Profile, string>({
       query: (username) => `/users/${encodeURIComponent(username)}`,
       transformResponse: (response: { user: Profile }) => response.user,
-      providesTags: (_result, _error, username) => [{ type: 'Profile', id: username }],
+      providesTags: (result, _error, username) =>
+        result?.isMe
+          ? [{ type: 'Profile', id: username }, 'Me']
+          : [{ type: 'Profile', id: username }],
     }),
   }),
 });
