@@ -3,6 +3,8 @@ import { ProfileAvatar, type Profile } from '@/entities/user';
 import { ROUTES } from '@/shared/config';
 import { formatCount } from '@/shared/lib';
 import { Button, buttonClasses } from '@/shared/ui';
+import { linkIcon } from '@/shared/assets';
+import { ProfileBio } from './ProfileBio';
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -75,14 +77,15 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
 
       <div className="col-span-2 text-sm md:col-span-1 md:mt-2">
         {profile.fullName && <p className="font-semibold">{profile.fullName}</p>}
-        {profile.bio && <p className="whitespace-pre-line">{profile.bio}</p>}
+        {profile.bio && <ProfileBio text={profile.bio} />}
         {profile.website && (
           <a
             href={profile.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block font-semibold text-link hover:underline"
+            className="mt-2 inline-flex items-center gap-1 font-semibold text-link hover:underline"
           >
+            <img src={linkIcon} alt="" width={12} height={12} />
             {displayWebsite(profile.website)}
           </a>
         )}

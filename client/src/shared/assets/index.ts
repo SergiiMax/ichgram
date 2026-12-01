@@ -12,3 +12,4 @@ export { default as notificationsIcon } from './icons/notifications.svg';
 export { default as notificationsActiveIcon } from './icons/notifications_active.svg';
 export { default as searchIcon } from './icons/search.svg';
 export { default as searchActiveIcon } from './icons/search_active.svg';
+export { default as linkIcon } from './icons/link.svg';
