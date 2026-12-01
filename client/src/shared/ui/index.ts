@@ -6,3 +6,4 @@ export { Spinner } from './Spinner';
 export { Card } from './Card';
 export { Avatar } from './Avatar';
 export { buttonClasses } from './buttonClasses';
+export { Modal } from './Modal';
