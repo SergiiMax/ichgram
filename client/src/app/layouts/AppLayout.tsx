@@ -8,12 +8,12 @@ import { SearchPanel } from '@/widgets/search-panel';
 import { BottomNav, MobileHeader, Sidebar } from '@/widgets/sidebar';
 
 export function AppLayout() {
-  const { pathname } = useLocation();
   const dispatch = useDispatch();
+  const { key } = useLocation();
 
   useEffect(() => {
     dispatch(panelClosed());
-  }, [pathname, dispatch]);
+  }, [key, dispatch]);
 
   return (
     <div className="flex min-h-dvh">
