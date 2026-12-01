@@ -1,14 +1,22 @@
 import { Link } from 'react-router';
-import { ProfileAvatar, type Profile } from '@/entities/user';
+import { ProfileAvatar, type FollowListType, type Profile } from '@/entities/user';
 import { ROUTES } from '@/shared/config';
 import { formatCount } from '@/shared/lib';
 import { buttonClasses } from '@/shared/ui';
 import { linkIcon } from '@/shared/assets';
 import { ProfileBio } from './ProfileBio';
 import { FollowButton } from '@/features/follow';
+import { FollowListModal } from './FollowListModal';
+import { useState } from 'react';
 
 interface ProfileHeaderProps {
   profile: Profile;
+}
+
+interface Stat {
+  label: string;
+  value: number;
+  list?: FollowListType;
 }
 
 function displayWebsite(url: string) {
@@ -16,10 +24,12 @@ function displayWebsite(url: string) {
 }
 
 export function ProfileHeader({ profile }: ProfileHeaderProps) {
-  const stats = [
+  const [openList, setOpenList] = useState<FollowListType | null>(null);
+
+  const stats: Stat[] = [
     { label: 'posts', value: profile.postsCount },
-    { label: 'followers', value: profile.followersCount },
-    { label: 'following', value: profile.followingCount },
+    { label: 'followers', value: profile.followersCount, list: 'followers' },
+    { label: 'following', value: profile.followingCount, list: 'following' },
   ];
 
   return (
@@ -69,11 +79,28 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
       </div>
 
       <ul className="order-last col-span-2 flex justify-around border-y border-border py-3 text-sm md:order-0 md:col-span-1 md:mt-3 md:justify-start md:gap-x-22 md:border-0 md:p-0 md:text-base">
-        {stats.map((stat) => (
-          <li key={stat.label}>
-            <span className="font-semibold">{formatCount(stat.value)}</span> {stat.label}
-          </li>
-        ))}
+        {stats.map(({ label, value, list }) => {
+          const content = (
+            <>
+              <span className="font-semibold">{formatCount(value)}</span> {label}
+            </>
+          );
+          return (
+            <li key={label}>
+              {list ? (
+                <button
+                  type="button"
+                  onClick={() => setOpenList(list)}
+                  className="hover:opacity-70"
+                >
+                  {content}
+                </button>
+              ) : (
+                content
+              )}
+            </li>
+          );
+        })}
       </ul>
 
       <div className="col-span-2 text-sm md:col-span-1 md:mt-2">
@@ -91,6 +118,13 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
           </a>
         )}
       </div>
+      {openList && (
+        <FollowListModal
+          username={profile.username}
+          type={openList}
+          onClose={() => setOpenList(null)}
+        />
+      )}
     </header>
   );
 }

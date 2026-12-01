@@ -18,7 +18,20 @@ export const followApi = baseApi.injectEndpoints({
         url: `/users/${encodeURIComponent(username)}/follow`,
         method: follow ? 'POST' : 'DELETE',
       }),
-      async onQueryStarted({ username, follow }, { dispatch, queryFulfilled }) {
+      async onQueryStarted({ username, follow }, { dispatch, getState, queryFulfilled }) {
+        const listPatches = userApi.util
+          .selectCachedArgsForQuery(getState(), 'getFollowList')
+          .map((args) =>
+            dispatch(
+              userApi.util.updateQueryData('getFollowList', args, (draft) => {
+                for (const page of draft.pages) {
+                  const user = page.users.find((item) => item.username === username);
+                  if (user) user.isFollowing = follow;
+                }
+              }),
+            ),
+          );
+
         const patch = dispatch(
           userApi.util.updateQueryData('getProfile', username, (draft) => {
             draft.isFollowing = follow;
@@ -35,6 +48,7 @@ export const followApi = baseApi.injectEndpoints({
           );
         } catch {
           patch.undo();
+          listPatches.forEach((listPatch) => listPatch.undo());
         }
       },
       invalidatesTags: (result) => (result ? ['Me'] : []),
