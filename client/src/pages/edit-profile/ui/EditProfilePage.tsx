@@ -1,9 +1,16 @@
+import { useGetMeQuery } from '@/entities/viewer';
+import { AvatarUpload } from '@/features/edit-profile';
 import { PageContainer } from '@/shared/ui';
 
 export function EditProfilePage() {
+  const { data: me } = useGetMeQuery();
+
+  if (!me) return null;
+
   return (
-    <PageContainer size="form">
-      <h1 className="text-xl font-semibold">Edit Profile Page</h1>
+    <PageContainer size="form" className="md:pt-6">
+      <h1 className="mb-8 text-xl font-semibold md:mb-11">Edit profile</h1>
+      <AvatarUpload user={me} />
     </PageContainer>
   );
 }
