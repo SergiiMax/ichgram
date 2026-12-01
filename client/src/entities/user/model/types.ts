@@ -15,3 +15,19 @@ export interface Profile extends UserPreview {
   isMe: boolean;
   isFollowing: boolean;
 }
+
+export interface FollowListUser extends UserPreview {
+  isFollowing: boolean;
+}
+
+export interface FollowListPage {
+  users: FollowListUser[];
+  nextCursor: string | null;
+}
+
+export type FollowListType = 'followers' | 'following';
+
+export interface FollowListArgs {
+  username: string;
+  type: FollowListType;
+}

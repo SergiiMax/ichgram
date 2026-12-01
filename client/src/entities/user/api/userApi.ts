@@ -1,5 +1,7 @@
 import { baseApi } from '@/shared/api';
-import type { Profile } from '../model/types';
+import type { FollowListArgs, FollowListPage, Profile } from '../model/types';
+
+const FOLLOW_LIST_PAGE_SIZE = 20;
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -11,7 +13,20 @@ export const userApi = baseApi.injectEndpoints({
           ? [{ type: 'Profile', id: username }, 'Me']
           : [{ type: 'Profile', id: username }],
     }),
+    getFollowList: build.infiniteQuery<FollowListPage, FollowListArgs, string | null>({
+      infiniteQueryOptions: {
+        initialPageParam: null,
+        getNextPageParam: (lastPage) => lastPage.nextCursor,
+      },
+      query: ({ queryArg: { username, type }, pageParam: cursor }) => ({
+        url: `/users/${encodeURIComponent(username)}/${type}`,
+        params: cursor
+          ? { limit: FOLLOW_LIST_PAGE_SIZE, cursor }
+          : { limit: FOLLOW_LIST_PAGE_SIZE },
+      }),
+      providesTags: ['FollowList'],
+    }),
   }),
 });
 
-export const { useGetProfileQuery } = userApi;
+export const { useGetProfileQuery, useGetFollowListInfiniteQuery } = userApi;
