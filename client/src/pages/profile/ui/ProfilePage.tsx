@@ -30,7 +30,7 @@ export function ProfilePage() {
 
   return (
     <PageContainer size="profile">
-      <ProfileHeader profile={profile} />
+      <ProfileHeader key={profile.username} profile={profile} />
       <div className="mt-4 md:mt-19">
         <PostsGrid username={profile.username} />
       </div>
