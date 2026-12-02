@@ -20,6 +20,7 @@ export default defineConfig({
               test: /node_modules[\\/](@reduxjs|react-redux|redux|immer|reselect)[\\/]/,
             },
             { name: 'forms', test: /node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/ },
+            { name: 'emoji', test: /node_modules[\\/]frimousse[\\/]/ },
             { name: 'vendor', test: /node_modules/ },
           ],
         },

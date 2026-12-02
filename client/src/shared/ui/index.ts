@@ -7,3 +7,4 @@ export { Card } from './Card';
 export { Avatar } from './Avatar';
 export { buttonClasses } from './buttonClasses';
 export { Modal } from './Modal';
+export { EmojiButton } from './EmojiButton';

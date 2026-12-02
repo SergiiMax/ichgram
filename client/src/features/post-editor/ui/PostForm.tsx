@@ -8,9 +8,9 @@ import {
 } from 'react';
 import { useGetMeQuery } from '@/entities/viewer';
 import { getErrorMessage } from '@/shared/api';
-import { emojiIcon, uploadIcon } from '@/shared/assets';
-import { cn, formatCount, IMAGE_TYPES, validateImageFile } from '@/shared/lib';
-import { Avatar } from '@/shared/ui';
+import { uploadIcon } from '@/shared/assets';
+import { cn, formatCount, IMAGE_TYPES, insertAtCursor, validateImageFile } from '@/shared/lib';
+import { Avatar, EmojiButton } from '@/shared/ui';
 
 const CAPTION_MAX = 2200;
 
@@ -38,6 +38,7 @@ export function PostForm({
 }: PostFormProps) {
   const { data: me } = useGetMeQuery();
   const inputRef = useRef<HTMLInputElement>(null);
+  const captionRef = useRef<HTMLTextAreaElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [caption, setCaption] = useState(initialCaption);
@@ -80,6 +81,18 @@ export function PostForm({
     setIsDragging(false);
     const dropped = event.dataTransfer.files[0];
     if (dropped) selectFile(dropped);
+  };
+
+  const insertEmoji = (emoji: string) => {
+    const field = captionRef.current;
+    if (!field) return;
+    const { value, cursor } = insertAtCursor(field, emoji);
+    if (value.length > CAPTION_MAX) return;
+    setCaption(value);
+    requestAnimationFrame(() => {
+      field.focus();
+      field.setSelectionRange(cursor, cursor);
+    });
   };
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
@@ -145,6 +158,7 @@ export function PostForm({
           )}
           <div className="relative border-b border-border">
             <textarea
+              ref={captionRef}
               value={caption}
               onChange={(event) => setCaption(event.target.value)}
               maxLength={CAPTION_MAX}
@@ -153,13 +167,10 @@ export function PostForm({
               rows={7}
               className="w-full resize-none px-4 pt-3 pb-10 placeholder:text-secondary focus:outline-none"
             />
-            <img
-              src={emojiIcon}
-              alt=""
-              width={20}
-              height={20}
-              className="absolute bottom-3 left-4"
-            />
+            <div className="absolute bottom-3 left-4">
+              <EmojiButton onSelect={insertEmoji} placement="bottom" size={20} />
+            </div>
+
             <span className="absolute right-4 bottom-3 text-xs text-placeholder">
               {formatCount(caption.length)}/{formatCount(CAPTION_MAX)}
             </span>

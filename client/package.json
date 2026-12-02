@@ -25,6 +25,7 @@
     "@hookform/resolvers": "^7.0.9",
     "@reduxjs/toolkit": "^2.15.0",
     "clsx": "^2.1.1",
+    "frimousse": "^0.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
