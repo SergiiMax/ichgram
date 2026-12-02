@@ -1,5 +1,6 @@
 import { CommentItem, useGetCommentsInfiniteQuery } from '@/entities/comment';
 import { useGetPostQuery } from '@/entities/post';
+import { LikeButton } from '@/features/like-post';
 import { getErrorCode } from '@/shared/api';
 import { ROUTES } from '@/shared/config';
 import { formatCount, formatTimeAgo, useInfiniteScroll } from '@/shared/lib';
@@ -100,6 +101,9 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
         </div>
 
         <footer className="border-t border-border px-4 py-3">
+          <div className="mb-2 flex">
+            <LikeButton postId={post.id} isLiked={post.isLiked} />
+          </div>
           <p className="font-semibold">{formatCount(post.likesCount)} likes</p>
           <time dateTime={post.createdAt} className="text-xs text-secondary">
             {formatTimeAgo(post.createdAt)}
