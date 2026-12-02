@@ -3,6 +3,7 @@ import { useGetPostQuery } from '@/entities/post';
 import { useGetMeQuery } from '@/entities/viewer';
 import { AddCommentForm } from '@/features/add-comment';
 import { DeleteCommentButton } from '@/features/delete-comment';
+import { CommentLikeButton } from '@/features/like-comment';
 import { LikeButton } from '@/features/like-post';
 import { getErrorCode } from '@/shared/api';
 import { postCommentIcon } from '@/shared/assets';
@@ -101,6 +102,13 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
                 key={comment.id}
                 comment={comment}
                 onNavigate={onNavigate}
+                action={
+                  <CommentLikeButton
+                    commentId={comment.id}
+                    postId={post.id}
+                    isLiked={comment.isLiked}
+                  />
+                }
                 footer={
                   (isPostAuthor || me?.id === comment.author.id) && (
                     <DeleteCommentButton commentId={comment.id} postId={post.id} />
