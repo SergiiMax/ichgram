@@ -1,10 +1,15 @@
 import { baseApi } from '@/shared/api';
-import type { PostsPage } from '../model/types';
+import type { Post, PostsPage } from '../model/types';
 
 const PAGE_SIZE = 12;
 
 export const postApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
+    getPost: build.query<Post, string>({
+      query: (postId) => `/posts/${postId}`,
+      transformResponse: (response: { post: Post }) => response.post,
+      providesTags: (_result, _error, postId) => [{ type: 'Post', id: postId }],
+    }),
     getUserPosts: build.infiniteQuery<PostsPage, string, string | null>({
       infiniteQueryOptions: {
         initialPageParam: null,
@@ -19,4 +24,4 @@ export const postApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetUserPostsInfiniteQuery } = postApi;
+export const { useGetPostQuery, useGetUserPostsInfiniteQuery } = postApi;
