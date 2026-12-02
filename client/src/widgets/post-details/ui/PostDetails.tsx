@@ -1,10 +1,13 @@
 import { CommentItem, useGetCommentsInfiniteQuery } from '@/entities/comment';
 import { useGetPostQuery } from '@/entities/post';
+import { AddCommentForm } from '@/features/add-comment';
 import { LikeButton } from '@/features/like-post';
 import { getErrorCode } from '@/shared/api';
+import { postCommentIcon } from '@/shared/assets';
 import { ROUTES } from '@/shared/config';
 import { formatCount, formatTimeAgo, useInfiniteScroll } from '@/shared/lib';
 import { Avatar, Spinner } from '@/shared/ui';
+import { useRef } from 'react';
 import { generatePath, Link } from 'react-router';
 
 interface PostDetailsProps {
@@ -21,6 +24,7 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
     fetchNextPage,
   } = useGetCommentsInfiniteQuery(postId);
   const sentinelRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
+  const commentInputRef = useRef<HTMLInputElement>(null);
 
   if (isLoading) {
     return (
@@ -101,14 +105,24 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
         </div>
 
         <footer className="border-t border-border px-4 py-3">
-          <div className="mb-2 flex">
+          <div className="mb-2 flex gap-4">
             <LikeButton postId={post.id} isLiked={post.isLiked} />
+            <button
+              type="button"
+              onClick={() => commentInputRef.current?.focus()}
+              aria-label="Comment"
+              className="hover:opacity-60"
+            >
+              <img src={postCommentIcon} alt="" width={24} height={24} />
+            </button>
           </div>
+
           <p className="font-semibold">{formatCount(post.likesCount)} likes</p>
           <time dateTime={post.createdAt} className="text-xs text-secondary">
             {formatTimeAgo(post.createdAt)}
           </time>
         </footer>
+        <AddCommentForm postId={post.id} ref={commentInputRef} />
       </div>
     </article>
   );
