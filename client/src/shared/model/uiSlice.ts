@@ -4,10 +4,12 @@ export type Panel = 'search' | 'notifications';
 
 interface UiState {
   openPanel: Panel | null;
+  postModalId: string | null;
 }
 
 const initialState: UiState = {
   openPanel: null,
+  postModalId: null,
 };
 
 export const uiSlice = createSlice({
@@ -20,11 +22,18 @@ export const uiSlice = createSlice({
     panelClosed(state) {
       state.openPanel = null;
     },
+    postModalOpened(state, action: PayloadAction<string>) {
+      state.postModalId = action.payload;
+    },
+    postModalClosed(state) {
+      state.postModalId = null;
+    },
   },
   selectors: {
     selectOpenPanel: (state) => state.openPanel,
+    selectPostModalId: (state) => state.postModalId,
   },
 });
 
-export const { panelToggled, panelClosed } = uiSlice.actions;
-export const { selectOpenPanel } = uiSlice.selectors;
+export const { panelToggled, panelClosed, postModalOpened, postModalClosed } = uiSlice.actions;
+export const { selectOpenPanel, selectPostModalId } = uiSlice.selectors;

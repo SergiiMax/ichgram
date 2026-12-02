@@ -1,12 +1,15 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
+import { cn } from '../lib';
 
 interface ModalProps {
   title: string;
   onClose: () => void;
   children?: ReactNode;
+  hideHeader?: boolean;
+  className?: string;
 }
 
-export function Modal({ title, onClose, children }: ModalProps) {
+export function Modal({ title, onClose, children, hideHeader = false, className }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -21,25 +24,45 @@ export function Modal({ title, onClose, children }: ModalProps) {
   return (
     <dialog
       ref={dialogRef}
-      aria-labelledby={titleId}
+      aria-labelledby={hideHeader ? undefined : titleId}
+      aria-label={hideHeader ? title : undefined}
       onClose={onClose}
       onClick={handleClick}
-      className="m-auto w-full max-w-[calc(100%-2rem)] rounded-xl bg-white backdrop:bg-overlay sm:max-w-100"
+      className={cn(
+        'm-auto w-full max-w-[calc(100%-2rem)] rounded-xl bg-white backdrop:bg-overlay sm:max-w-100',
+        className,
+      )}
     >
-      <div className="relative border-b border-border py-3 text-center">
-        <h2 id={titleId} className="font-semibold">
-          {title}
-        </h2>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-xl hover:bg-surface-muted"
-        >
-          ×
-        </button>
-      </div>
-      <div className="max-h-100 overflow-y-auto">{children}</div>
+      {hideHeader ? (
+        <>
+          {children}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="fixed top-3 right-4 text-3xl text-white"
+          >
+            ×
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="relative border-b border-border py-3 text-center">
+            <h2 id={titleId} className="font-semibold">
+              {title}
+            </h2>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-xl hover:bg-surface-muted"
+            >
+              ×
+            </button>
+          </div>
+          <div className="max-h-100 overflow-y-auto">{children}</div>
+        </>
+      )}
     </dialog>
   );
 }
