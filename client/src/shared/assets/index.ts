@@ -20,3 +20,4 @@ export { default as postCommentIcon } from './icons/post_comment.svg';
 export { default as commentLikeIcon } from './icons/comment_like.svg';
 export { default as emojiIcon } from './icons/emoji.svg';
 export { default as moreIcon } from './icons/more.svg';
+export { default as uploadIcon } from './icons/upload.svg';

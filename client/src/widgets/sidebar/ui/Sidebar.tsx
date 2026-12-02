@@ -13,7 +13,7 @@ import {
 } from '@/shared/assets';
 import { ROUTES } from '@/shared/config';
 import { cn } from '@/shared/lib';
-import { panelToggled, selectOpenPanel } from '@/shared/model';
+import { createPostOpened, panelToggled, selectOpenPanel } from '@/shared/model';
 import { Avatar } from '@/shared/ui';
 import { EXPLORE_LINK, HOME_LINK, MESSAGES_LINK, type NavLinkItem } from '../model/links';
 
@@ -94,7 +94,12 @@ export function Sidebar() {
           isActive={openPanel === 'notifications'}
           onClick={() => dispatch(panelToggled('notifications'))}
         />
-        <SidebarButton label="Create" icon={createIcon} />
+        <SidebarButton
+          label="Create"
+          icon={createIcon}
+          onClick={() => dispatch(createPostOpened())}
+        />
+
         {me && (
           <NavLink
             to={generatePath(ROUTES.profile, { username: me.username })}

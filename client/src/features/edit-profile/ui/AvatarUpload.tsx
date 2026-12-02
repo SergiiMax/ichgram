@@ -1,10 +1,9 @@
 import type { CurrentUser } from '@/entities/viewer';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useUpdateAvatarMutation } from '../api/editProfileApi';
-import { AVATAR_TYPES, validateAvatarFile } from '../model/avatarFile';
+import { cn, IMAGE_TYPES, validateImageFile } from '@/shared/lib';
 import { getErrorMessage } from '@/shared/api';
 import { Avatar, Button } from '@/shared/ui';
-import { cn } from '@/shared/lib';
 
 interface AvatarUploadProps {
   user: CurrentUser;
@@ -26,7 +25,7 @@ export function AvatarUpload({ user }: AvatarUploadProps) {
     event.target.value = '';
     if (!file) return;
 
-    const fileError = validateAvatarFile(file);
+    const fileError = validateImageFile(file);
     if (fileError) {
       setError(fileError);
       return;
@@ -69,7 +68,7 @@ export function AvatarUpload({ user }: AvatarUploadProps) {
         <input
           ref={inputRef}
           type="file"
-          accept={AVATAR_TYPES.join(',')}
+          accept={IMAGE_TYPES.join(',')}
           onChange={handleChange}
           className="hidden"
         />
