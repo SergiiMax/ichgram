@@ -5,6 +5,7 @@ import { AddCommentForm } from '@/features/add-comment';
 import { DeleteCommentButton } from '@/features/delete-comment';
 import { CommentLikeButton } from '@/features/like-comment';
 import { LikeButton } from '@/features/like-post';
+import { PostMenu } from '@/features/manage-post';
 import { getErrorCode } from '@/shared/api';
 import { postCommentIcon } from '@/shared/assets';
 import { ROUTES } from '@/shared/config';
@@ -74,6 +75,7 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
           <Link to={authorPath} onClick={onNavigate} className="font-semibold">
             {post.author.username}
           </Link>
+          <PostMenu postId={post.id} authorUsername={post.author.username} isOwner={isPostAuthor} />
         </header>
 
         <div className="flex-1 overflow-y-auto p-4">
