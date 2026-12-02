@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { Outlet, useLocation } from 'react-router';
-import { panelClosed } from '@/shared/model';
+import { panelClosed, postModalClosed } from '@/shared/model';
 import { Footer } from '@/widgets/footer';
 import { NotificationsPanel } from '@/widgets/notifications-panel';
 import { SearchPanel } from '@/widgets/search-panel';
 import { BottomNav, MobileHeader, Sidebar } from '@/widgets/sidebar';
+import { PostModal } from '@/widgets/post-details';
 
 export function AppLayout() {
   const dispatch = useDispatch();
@@ -13,6 +14,7 @@ export function AppLayout() {
 
   useEffect(() => {
     dispatch(panelClosed());
+    dispatch(postModalClosed());
   }, [key, dispatch]);
 
   return (
@@ -28,6 +30,7 @@ export function AppLayout() {
         <Footer />
       </div>
       <BottomNav />
+      <PostModal />
     </div>
   );
 }

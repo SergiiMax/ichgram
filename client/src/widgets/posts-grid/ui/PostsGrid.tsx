@@ -3,15 +3,25 @@ import { useGetUserPostsInfiniteQuery } from '@/entities/post';
 import { ROUTES } from '@/shared/config';
 import { useInfiniteScroll } from '@/shared/lib';
 import { Spinner } from '@/shared/ui';
+import { useDispatch } from 'react-redux';
+import type { MouseEvent } from 'react';
+import { postModalOpened } from '@/shared/model';
 
 interface PostsGridProps {
   username: string;
 }
 
 export function PostsGrid({ username }: PostsGridProps) {
+  const dispatch = useDispatch();
   const { data, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useGetUserPostsInfiniteQuery(username);
   const sentinelRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
+
+  const openInModal = (event: MouseEvent<HTMLAnchorElement>, postId: string) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    dispatch(postModalOpened(postId));
+  };
 
   if (isLoading) {
     return (
@@ -36,6 +46,7 @@ export function PostsGrid({ username }: PostsGridProps) {
             to={generatePath(ROUTES.post, { postId: post.id })}
             className="aspect-square overflow-hidden"
             style={{ backgroundColor: post.image.dominantColor }}
+            onClick={(event) => openInModal(event, post.id)}
           >
             <img
               src={post.image.small}
