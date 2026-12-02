@@ -8,10 +8,11 @@ import type { Comment } from '../model/types';
 interface CommentItemProps {
   comment: Comment;
   action?: ReactNode;
+  footer?: ReactNode;
   onNavigate?: () => void;
 }
 
-export function CommentItem({ comment, action, onNavigate }: CommentItemProps) {
+export function CommentItem({ comment, action, footer, onNavigate }: CommentItemProps) {
   const profilePath = generatePath(ROUTES.profile, { username: comment.author.username });
 
   return (
@@ -31,6 +32,7 @@ export function CommentItem({ comment, action, onNavigate }: CommentItemProps) {
           {comment.likesCount > 0 && (
             <span className="font-semibold">Likes: {comment.likesCount}</span>
           )}
+          {footer}
         </p>
       </div>
       {action}
