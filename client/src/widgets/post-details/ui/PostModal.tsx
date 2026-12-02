@@ -14,7 +14,7 @@ export function PostModal() {
       title="Post"
       hideHeader
       onClose={() => dispatch(postModalClosed())}
-      className="md:max-w-[57rem]"
+      className="md:max-w-228"
     >
       <PostDetails postId={postId} />
     </Modal>
