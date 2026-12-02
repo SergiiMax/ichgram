@@ -5,11 +5,13 @@ export type Panel = 'search' | 'notifications';
 interface UiState {
   openPanel: Panel | null;
   postModalId: string | null;
+  isCreatePostOpen: boolean;
 }
 
 const initialState: UiState = {
   openPanel: null,
   postModalId: null,
+  isCreatePostOpen: false,
 };
 
 export const uiSlice = createSlice({
@@ -28,12 +30,26 @@ export const uiSlice = createSlice({
     postModalClosed(state) {
       state.postModalId = null;
     },
+    createPostOpened(state) {
+      state.isCreatePostOpen = true;
+    },
+    createPostClosed(state) {
+      state.isCreatePostOpen = false;
+    },
   },
   selectors: {
     selectOpenPanel: (state) => state.openPanel,
     selectPostModalId: (state) => state.postModalId,
+    selectIsCreatePostOpen: (state) => state.isCreatePostOpen,
   },
 });
 
-export const { panelToggled, panelClosed, postModalOpened, postModalClosed } = uiSlice.actions;
-export const { selectOpenPanel, selectPostModalId } = uiSlice.selectors;
+export const {
+  panelToggled,
+  panelClosed,
+  postModalOpened,
+  postModalClosed,
+  createPostOpened,
+  createPostClosed,
+} = uiSlice.actions;
+export const { selectOpenPanel, selectPostModalId, selectIsCreatePostOpen } = uiSlice.selectors;
