@@ -8,6 +8,9 @@ export {
   createPostClosed,
   createPostOpened,
   selectIsCreatePostOpen,
+  editPostClosed,
+  editPostOpened,
+  selectEditPostId,
   uiSlice,
   type Panel,
 } from './uiSlice';

@@ -5,6 +5,8 @@ import { ROUTES } from '@/shared/config';
 import { getErrorMessage } from '@/shared/api';
 import { Modal } from '@/shared/ui';
 import { cn } from '@/shared/lib';
+import { useDispatch } from 'react-redux';
+import { editPostOpened } from '@/shared/model';
 
 const ITEM_CLASSES = 'block w-full border-t border-border py-3.5 text-center first:border-t-0';
 
@@ -17,6 +19,7 @@ interface PostMenuDialogProps {
 
 export function PostMenuDialog({ postId, authorUsername, isOwner, onClose }: PostMenuDialogProps) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [deletePost, { isLoading }] = useDeletePostMutation();
   const [isConfirming, setIsConfirming] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
@@ -27,6 +30,11 @@ export function PostMenuDialog({ postId, authorUsername, isOwner, onClose }: Pos
   const handleCopy = async () => {
     await navigator.clipboard.writeText(new URL(postPath, window.location.origin).href);
     setIsCopied(true);
+  };
+
+  const handleEdit = () => {
+    dispatch(editPostOpened(postId));
+    onClose();
   };
 
   const handleDelete = async () => {
@@ -59,13 +67,18 @@ export function PostMenuDialog({ postId, authorUsername, isOwner, onClose }: Pos
       ) : (
         <>
           {isOwner && (
-            <button
-              type="button"
-              onClick={() => setIsConfirming(true)}
-              className={cn(ITEM_CLASSES, 'font-semibold text-error')}
-            >
-              Delete
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => setIsConfirming(true)}
+                className={cn(ITEM_CLASSES, 'font-semibold text-error')}
+              >
+                Delete
+              </button>
+              <button type="button" onClick={handleEdit} className={ITEM_CLASSES}>
+                Edit
+              </button>
+            </>
           )}
           <Link to={postPath} onClick={onClose} className={ITEM_CLASSES}>
             Go to post
