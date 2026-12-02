@@ -40,9 +40,39 @@
     "caption": "Morning paddle, no one around 🛶"
   },
   {
+    "file": "anna.travel-cliff-village.jpg",
+    "user": "anna.travel",
+    "caption": "Village on the cliffs. Could live here forever 🌊"
+  },
+  {
     "file": "anna.travel-dolomites-lake.jpg",
     "user": "anna.travel",
     "caption": "Mountains and a lake — perfect combo 🏞️"
+  },
+  {
+    "file": "anna.travel-dolomites-sunset.jpg",
+    "user": "anna.travel",
+    "caption": "Dolomites glowing at sunset 🧡"
+  },
+  {
+    "file": "anna.travel-iceland-waterfall.jpg",
+    "user": "anna.travel",
+    "caption": "Iceland, you are unreal 💧"
+  },
+  {
+    "file": "anna.travel-mountain-reflection.jpg",
+    "user": "anna.travel",
+    "caption": "Mountains at first light, mirrored in the lake. Worth the 5 am alarm 🏔️"
+  },
+  {
+    "file": "anna.travel-old-town.jpg",
+    "user": "anna.travel",
+    "caption": "Old town streets full of life"
+  },
+  {
+    "file": "anna.travel-plane-in-the-sky.jpg",
+    "user": "anna.travel",
+    "caption": "Next flight, next adventure ✈️"
   },
   {
     "file": "anna.travel-rainy-toronto.jpg",
@@ -60,9 +90,79 @@
     "caption": "Sunset boat ride 🌅"
   },
   {
+    "file": "anna.travel-tent-mountains.jpg",
+    "user": "anna.travel",
+    "caption": "Best hotel view ever ⛺"
+  },
+  {
     "file": "anna.travel-turquoise-lake.jpg",
     "user": "anna.travel",
     "caption": "Water this colour should be illegal 💙"
+  },
+  {
+    "file": "anna.travel-venice-gondola.jpg",
+    "user": "anna.travel",
+    "caption": "Lost in the canals of Venice 🛶"
+  },
+  {
+    "file": "bob.nature-green-forest.jpg",
+    "user": "bob.nature",
+    "caption": "Green silence 🌳"
+  },
+  {
+    "file": "bob.nature-lake-birds.jpg",
+    "user": "bob.nature",
+    "caption": "Lake from above, birds included 🐦"
+  },
+  {
+    "file": "bob.nature-misty-mountains.jpg",
+    "user": "bob.nature",
+    "caption": "Fog rolling over the hills 🌫️"
+  },
+  {
+    "file": "bob.nature-pine-forest.jpg",
+    "user": "bob.nature",
+    "caption": "Morning walk in the pines 🌲"
+  },
+  {
+    "file": "bob.nature-tall-trees.jpg",
+    "user": "bob.nature",
+    "caption": "Looking up 🌲"
+  },
+  {
+    "file": "bob.nature-waterfall.jpg",
+    "user": "bob.nature",
+    "caption": "Found a waterfall at the end of the trail 🌊"
+  },
+  {
+    "file": "demo-autumn-leaves.jpg",
+    "user": "demo",
+    "caption": "Autumn is here 🍂"
+  },
+  {
+    "file": "demo-board-game.jpg",
+    "user": "demo",
+    "caption": "Board game night. I lost. Again 🎲"
+  },
+  {
+    "file": "demo-burger.jpg",
+    "user": "demo",
+    "caption": "Cheat day done right 🍔"
+  },
+  {
+    "file": "demo-city-night.jpg",
+    "user": "demo",
+    "caption": "City lights after a long day"
+  },
+  {
+    "file": "demo-coffee-red.jpg",
+    "user": "demo",
+    "caption": "Morning coffee, minimal edition ☕"
+  },
+  {
+    "file": "demo-concert-phone.jpg",
+    "user": "demo",
+    "caption": "Everyone filming, nobody dancing 😂 (me too)"
   },
   {
     "file": "demo-croissant-breakfast.jpg",
@@ -75,9 +175,44 @@
     "caption": "When the joke finally lands 🍷😂"
   },
   {
+    "file": "demo-dj-mixer.jpg",
+    "user": "demo",
+    "caption": "Last night @dj.nika let me touch the mixer 🎛️"
+  },
+  {
+    "file": "demo-f1-car.jpg",
+    "user": "demo",
+    "caption": "Saw a real F1 car up close today 🏁"
+  },
+  {
+    "file": "demo-fireworks.jpg",
+    "user": "demo",
+    "caption": "Fireworks over the old town 🎆"
+  },
+  {
+    "file": "demo-forest-sunset.jpg",
+    "user": "demo",
+    "caption": "Sunset hike with friends 🌲"
+  },
+  {
     "file": "demo-friends-circle.jpg",
     "user": "demo",
     "caption": "Best crew 🙌"
+  },
+  {
+    "file": "demo-graffiti.jpg",
+    "user": "demo",
+    "caption": "Street art on my way to work"
+  },
+  {
+    "file": "demo-home-office.jpg",
+    "user": "demo",
+    "caption": "Home office setup for today 💻"
+  },
+  {
+    "file": "demo-ice-cream-cake.jpg",
+    "user": "demo",
+    "caption": "Ice cream cake. No regrets 🍰"
   },
   {
     "file": "demo-laughing-girl-meme.jpg",
@@ -85,9 +220,19 @@
     "caption": "Me reading my own code from last year 😂"
   },
   {
+    "file": "demo-library.jpg",
+    "user": "demo",
+    "caption": "Quiet afternoon in the library 📚"
+  },
+  {
     "file": "demo-neon-street.jpg",
     "user": "demo",
     "caption": "Night walk through neon streets 🌃"
+  },
+  {
+    "file": "demo-old-bike.jpg",
+    "user": "demo",
+    "caption": "My trusty old bike 🚲"
   },
   {
     "file": "demo-palm-sunset.jpg",
@@ -95,39 +240,134 @@
     "caption": "Golden hour behind the palms 🌴"
   },
   {
+    "file": "demo-penny-board.jpg",
+    "user": "demo",
+    "caption": "My little orange board"
+  },
+  {
+    "file": "demo-pizza.jpg",
+    "user": "demo",
+    "caption": "Friday means pizza 🍕"
+  },
+  {
+    "file": "demo-puppy.jpg",
+    "user": "demo",
+    "caption": "Look who came to visit today 🐶"
+  },
+  {
     "file": "demo-roller-coaster-clown.jpg",
     "user": "demo",
     "caption": "Roller coaster with friends — the clown screamed the loudest 🎢"
   },
   {
-    "file": "jan.nature-green-forest.jpg",
-    "user": "jan.nature",
-    "caption": "Green silence 🌳"
+    "file": "demo-sea-sunset.jpg",
+    "user": "demo",
+    "caption": "Golden sunset over the sea"
   },
   {
-    "file": "jan.nature-lake-birds.jpg",
-    "user": "jan.nature",
-    "caption": "Lake from above, birds included 🐦"
+    "file": "demo-skate-trick.jpg",
+    "user": "demo",
+    "caption": "Trying to learn a new trick. Still trying 🛹"
   },
   {
-    "file": "jan.nature-misty-mountains.jpg",
-    "user": "jan.nature",
-    "caption": "Fog rolling over the hills 🌫️"
+    "file": "demo-stadium.jpg",
+    "user": "demo",
+    "caption": "At the stadium with @leo.football ⚽"
   },
   {
-    "file": "jan.nature-pine-forest.jpg",
-    "user": "jan.nature",
-    "caption": "Morning walk in the pines 🌲"
+    "file": "demo-winter-river.jpg",
+    "user": "demo",
+    "caption": "Winter walk by the river ❄️"
   },
   {
-    "file": "jan.nature-tall-trees.jpg",
-    "user": "jan.nature",
-    "caption": "Looking up 🌲"
+    "file": "demo-yellow-oldtimer.jpg",
+    "user": "demo",
+    "caption": "Found this yellow oldtimer, had to take a picture 🚌"
   },
   {
-    "file": "jan.nature-waterfall.jpg",
-    "user": "jan.nature",
-    "caption": "Found a waterfall at the end of the trail 🌊"
+    "file": "dj.nika-behind-the-decks.jpg",
+    "user": "dj.nika",
+    "caption": "Behind the decks is my happy place 🎧"
+  },
+  {
+    "file": "dj.nika-confetti.jpg",
+    "user": "dj.nika",
+    "caption": "What is left after a good party 🎉"
+  },
+  {
+    "file": "dj.nika-hands-up.jpg",
+    "user": "dj.nika",
+    "caption": "Hands up for the last track 🙌"
+  },
+  {
+    "file": "dj.nika-heart-hands.jpg",
+    "user": "dj.nika",
+    "caption": "You made my night. Thank you for the love ❤️"
+  },
+  {
+    "file": "dj.nika-spinning-vinyl.jpg",
+    "user": "dj.nika",
+    "caption": "Warm-up set tonight, come early 🔊"
+  },
+  {
+    "file": "dj.nika-turntable.jpg",
+    "user": "dj.nika",
+    "caption": "Setup ready. Doors open at 23:00"
+  },
+  {
+    "file": "dj.nika-vinyl.jpg",
+    "user": "dj.nika",
+    "caption": "Digging in my old vinyl collection today 💿"
+  },
+  {
+    "file": "john.dev-desk-setup.jpg",
+    "user": "john.dev",
+    "caption": "New setup, new bugs 🖥️"
+  },
+  {
+    "file": "john.dev-javascript-code.jpg",
+    "user": "john.dev",
+    "caption": "console.log('it works') 🚀"
+  },
+  {
+    "file": "john.dev-late-night-coding.jpg",
+    "user": "john.dev",
+    "caption": "Late night debugging session 🌙💻"
+  },
+  {
+    "file": "john.dev-math-cat.jpg",
+    "user": "john.dev",
+    "caption": "Calculating whether I deserve a snack 🧮🐱"
+  },
+  {
+    "file": "john.dev-millionaire-meme.jpg",
+    "user": "john.dev",
+    "caption": "Final answer? 🤔 Dates are hard"
+  },
+  {
+    "file": "john.dev-python-code.jpg",
+    "user": "john.dev",
+    "caption": "Refactoring on a Friday evening 🐍"
+  },
+  {
+    "file": "john.dev-windows-xp-meme.jpg",
+    "user": "john.dev",
+    "caption": "Task failed successfully ✅ Every deploy ever"
+  },
+  {
+    "file": "kate.cats-angry-face.jpg",
+    "user": "kate.cats",
+    "caption": "When the food bowl is only half full 😾"
+  },
+  {
+    "file": "kate.cats-black-cat-yawn.jpg",
+    "user": "kate.cats",
+    "caption": "Monday mood 🥱"
+  },
+  {
+    "file": "kate.cats-black-cat.jpg",
+    "user": "kate.cats",
+    "caption": "Mysterious. Judging you from the dark 🖤"
   },
   {
     "file": "kate.cats-cat-sunglasses.jpg",
@@ -135,14 +375,34 @@
     "caption": "No stress. Just vibing 😎"
   },
   {
+    "file": "kate.cats-cats-playing.jpg",
+    "user": "kate.cats",
+    "caption": "Play fight o'clock 😹"
+  },
+  {
+    "file": "kate.cats-ginger-cat.jpg",
+    "user": "kate.cats",
+    "caption": "Waiting for a treat like 👀"
+  },
+  {
     "file": "kate.cats-happy-cat.jpg",
     "user": "kate.cats",
     "caption": "Saturday mood: happy and fluffy 😺"
   },
   {
+    "file": "kate.cats-kitten.jpg",
+    "user": "kate.cats",
+    "caption": "New family member! Meet Pixel 🐾"
+  },
+  {
     "file": "kate.cats-noah-animals-meme.jpg",
     "user": "kate.cats",
     "caption": "Me opening the group chat after a week 🙃"
+  },
+  {
+    "file": "kate.cats-sleeping-cat.jpg",
+    "user": "kate.cats",
+    "caption": "Do not disturb mode: on 💤"
   },
   {
     "file": "kate.cats-sleepy-siamese.jpg",
@@ -158,6 +418,11 @@
     "file": "kate.cats-stretching-cat.jpg",
     "user": "kate.cats",
     "caption": "Morning stretch, cat edition 🐈"
+  },
+  {
+    "file": "kate.cats-sun-nap.jpg",
+    "user": "kate.cats",
+    "caption": "Sunbathing champion ☀️"
   },
   {
     "file": "kate.cats-yawning-cat.jpg",
@@ -193,6 +458,76 @@
     "file": "lena.art-watercolor.jpg",
     "user": "lena.art",
     "caption": "Watercolor skies 🖌️"
+  },
+  {
+    "file": "leo.football-ball-on-grass.jpg",
+    "user": "leo.football",
+    "caption": "Fresh ball, fresh grass. Sunday is match day ⚽"
+  },
+  {
+    "file": "leo.football-empty-stadium.jpg",
+    "user": "leo.football",
+    "caption": "Empty stadium, two hours before kickoff. Butterflies already 🦋"
+  },
+  {
+    "file": "leo.football-goal-net-sunset.jpg",
+    "user": "leo.football",
+    "caption": "Golden hour at the training pitch 🌅"
+  },
+  {
+    "file": "leo.football-new-boots.jpg",
+    "user": "leo.football",
+    "caption": "New boots, who dis? 👟"
+  },
+  {
+    "file": "leo.football-night-goal.jpg",
+    "user": "leo.football",
+    "caption": "Floodlights on. Last session before the derby 💡"
+  },
+  {
+    "file": "leo.football-red-boots.jpg",
+    "user": "leo.football",
+    "caption": "New colour, same speed 🔥"
+  },
+  {
+    "file": "leo.football-street-football.jpg",
+    "user": "leo.football",
+    "caption": "Street football never gets old"
+  },
+  {
+    "file": "mark.drift-burnout-smoke.jpg",
+    "user": "mark.drift",
+    "caption": "Full lock, full smoke 💨"
+  },
+  {
+    "file": "mark.drift-car-on-lift.jpg",
+    "user": "mark.drift",
+    "caption": "Garage day. She needs a little love before the next event"
+  },
+  {
+    "file": "mark.drift-dashboard-night.jpg",
+    "user": "mark.drift",
+    "caption": "Dashboard glow on a night drive"
+  },
+  {
+    "file": "mark.drift-night-highway.jpg",
+    "user": "mark.drift",
+    "caption": "Night drives clear the head 🌃"
+  },
+  {
+    "file": "mark.drift-red-sports-car.jpg",
+    "user": "mark.drift",
+    "caption": "Red is the fastest colour, everybody knows that 🔴"
+  },
+  {
+    "file": "mark.drift-white-coupe.jpg",
+    "user": "mark.drift",
+    "caption": "Weekend project is finally on the road"
+  },
+  {
+    "file": "mark.drift-white-sedan.jpg",
+    "user": "mark.drift",
+    "caption": "New project car just arrived. Plans: lower, louder, sideways 🏎️"
   },
   {
     "file": "max_foodie-bbq-with-dog.jpg",
@@ -298,41 +633,6 @@
     "file": "nina_books-round-library.jpg",
     "user": "nina_books",
     "caption": "If heaven had a shape 📚"
-  },
-  {
-    "file": "oleg.dev-desk-setup.jpg",
-    "user": "oleg.dev",
-    "caption": "New setup, new bugs 🖥️"
-  },
-  {
-    "file": "oleg.dev-javascript-code.jpg",
-    "user": "oleg.dev",
-    "caption": "console.log('it works') 🚀"
-  },
-  {
-    "file": "oleg.dev-late-night-coding.jpg",
-    "user": "oleg.dev",
-    "caption": "Late night debugging session 🌙💻"
-  },
-  {
-    "file": "oleg.dev-math-cat.jpg",
-    "user": "oleg.dev",
-    "caption": "Calculating whether I deserve a snack 🧮🐱"
-  },
-  {
-    "file": "oleg.dev-millionaire-meme.jpg",
-    "user": "oleg.dev",
-    "caption": "Final answer? 🤔 Dates are hard"
-  },
-  {
-    "file": "oleg.dev-python-code.jpg",
-    "user": "oleg.dev",
-    "caption": "Refactoring on a Friday evening 🐍"
-  },
-  {
-    "file": "oleg.dev-windows-xp-meme.jpg",
-    "user": "oleg.dev",
-    "caption": "Task failed successfully ✅ Every deploy ever"
   },
   {
     "file": "paul_music-acoustic-guitar.jpg",

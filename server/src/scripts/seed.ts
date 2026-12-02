@@ -33,15 +33,18 @@ const USERS = [
   { username: 'anna.travel', fullName: 'Anna Schmidt', bio: 'Travel & mountains 🏔️' },
   { username: 'max_foodie', fullName: 'Max Becker', bio: 'Cooking every day 🍝' },
   { username: 'lena.art', fullName: 'Lena Wagner', bio: 'Illustrator. Coffee addict ☕' },
-  { username: 'oleg.dev', fullName: 'Oleg Ivanov', bio: 'Fullstack developer 💻' },
+  { username: 'john.dev', fullName: 'John Davis', bio: 'Fullstack developer 💻' },
   { username: 'sofia_photo', fullName: 'Sofia Rossi', bio: 'Street photography 📷' },
   { username: 'tom.runner', fullName: 'Tom Fischer', bio: 'Marathon runner 🏃' },
   { username: 'kate.cats', fullName: 'Kate Miller', bio: 'Two cats and a lot of memes 🐱' },
   { username: 'paul_music', fullName: 'Paul Weber', bio: 'Guitar, vinyl, concerts 🎸' },
   { username: 'mila.design', fullName: 'Mila Novak', bio: 'UI/UX designer ✏️' },
-  { username: 'jan.nature', fullName: 'Jan Kowalski', bio: 'Forests, lakes, silence 🌲' },
+  { username: 'bob.nature', fullName: 'Bob Wilson', bio: 'Forests, lakes, silence 🌲' },
   { username: 'nina_books', fullName: 'Nina Petrova', bio: 'Reading 50 books a year 📚' },
-  { username: 'alex.fit', fullName: 'Alex Braun', bio: 'Gym & healthy food 💪' },
+  { username: 'alex.fit', fullName: 'Alexandra Braun', bio: 'Gym & healthy food 💪' },
+  { username: 'leo.football', fullName: 'Leo Martins', bio: 'Football every weekend ⚽' },
+  { username: 'mark.drift', fullName: 'Mark Hoffmann', bio: 'Cars, drift & burnt tires 🏎️' },
+  { username: 'dj.nika', fullName: 'Nika Sokolova', bio: 'DJ • techno & house 🎧' },
 ];
 
 const postSeedsSchema = z.array(
