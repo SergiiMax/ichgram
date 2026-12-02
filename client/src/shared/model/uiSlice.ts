@@ -6,12 +6,14 @@ interface UiState {
   openPanel: Panel | null;
   postModalId: string | null;
   isCreatePostOpen: boolean;
+  editPostId: string | null;
 }
 
 const initialState: UiState = {
   openPanel: null,
   postModalId: null,
   isCreatePostOpen: false,
+  editPostId: null,
 };
 
 export const uiSlice = createSlice({
@@ -36,11 +38,18 @@ export const uiSlice = createSlice({
     createPostClosed(state) {
       state.isCreatePostOpen = false;
     },
+    editPostOpened(state, action: PayloadAction<string>) {
+      state.editPostId = action.payload;
+    },
+    editPostClosed(state) {
+      state.editPostId = null;
+    },
   },
   selectors: {
     selectOpenPanel: (state) => state.openPanel,
     selectPostModalId: (state) => state.postModalId,
     selectIsCreatePostOpen: (state) => state.isCreatePostOpen,
+    selectEditPostId: (state) => state.editPostId,
   },
 });
 
@@ -51,5 +60,8 @@ export const {
   postModalClosed,
   createPostOpened,
   createPostClosed,
+  editPostOpened,
+  editPostClosed,
 } = uiSlice.actions;
-export const { selectOpenPanel, selectPostModalId, selectIsCreatePostOpen } = uiSlice.selectors;
+export const { selectOpenPanel, selectPostModalId, selectIsCreatePostOpen, selectEditPostId } =
+  uiSlice.selectors;

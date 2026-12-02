@@ -1,6 +1,3 @@
-import type { Post } from '@/entities/post';
-import { useGetMeQuery } from '@/entities/viewer';
-import { useCreatePostMutation } from '../api/createPostApi';
 import {
   useEffect,
   useRef,
@@ -9,24 +6,41 @@ import {
   type DragEvent,
   type SubmitEvent,
 } from 'react';
-import { cn, formatCount, IMAGE_TYPES, validateImageFile } from '@/shared/lib';
+import { useGetMeQuery } from '@/entities/viewer';
 import { getErrorMessage } from '@/shared/api';
 import { emojiIcon, uploadIcon } from '@/shared/assets';
+import { cn, formatCount, IMAGE_TYPES, validateImageFile } from '@/shared/lib';
 import { Avatar } from '@/shared/ui';
 
 const CAPTION_MAX = 2200;
 
-interface CreatePostFormProps {
-  onCreated: (post: Post) => void;
+export interface PostFormValues {
+  file: File | null;
+  caption: string;
 }
 
-export function CreatePostForm({ onCreated }: CreatePostFormProps) {
+interface PostFormProps {
+  title: string;
+  submitLabel: string;
+  initialImageUrl?: string;
+  initialCaption?: string;
+  isSubmitting: boolean;
+  onSubmit: (values: PostFormValues) => Promise<void>;
+}
+
+export function PostForm({
+  title,
+  submitLabel,
+  initialImageUrl,
+  initialCaption = '',
+  isSubmitting,
+  onSubmit,
+}: PostFormProps) {
   const { data: me } = useGetMeQuery();
-  const [createPost, { isLoading }] = useCreatePostMutation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [caption, setCaption] = useState('');
+  const [caption, setCaption] = useState(initialCaption);
   const [error, setError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -34,6 +48,10 @@ export function CreatePostForm({ onCreated }: CreatePostFormProps) {
     if (!preview) return;
     return () => URL.revokeObjectURL(preview);
   }, [preview]);
+
+  const imageUrl = preview ?? initialImageUrl;
+  const hasChanges = file !== null || caption !== initialCaption;
+  const canSubmit = Boolean(imageUrl) && hasChanges && !isSubmitting;
 
   const selectFile = (selected: File) => {
     const fileError = validateImageFile(selected);
@@ -66,15 +84,10 @@ export function CreatePostForm({ onCreated }: CreatePostFormProps) {
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append('image', file);
-    formData.append('caption', caption.trim());
+    if (!canSubmit) return;
 
     try {
-      const post = await createPost(formData).unwrap();
-      onCreated(post);
+      await onSubmit({ file, caption: caption.trim() });
     } catch (err) {
       setError(getErrorMessage(err));
     }
@@ -83,13 +96,13 @@ export function CreatePostForm({ onCreated }: CreatePostFormProps) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col">
       <div className="relative flex items-center justify-center border-b border-border py-3">
-        <h2 className="font-semibold">Create new post</h2>
+        <h2 className="font-semibold">{title}</h2>
         <button
           type="submit"
-          disabled={!file || isLoading}
+          disabled={!canSubmit}
           className="absolute right-4 font-semibold text-primary hover:text-primary-hover disabled:opacity-40"
         >
-          {isLoading ? 'Sharing...' : 'Share'}
+          {isSubmitting ? 'Saving...' : submitLabel}
         </button>
       </div>
 
@@ -100,14 +113,14 @@ export function CreatePostForm({ onCreated }: CreatePostFormProps) {
           onDragOver={handleDragOver}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          aria-label={file ? 'Change photo' : 'Select photo'}
+          aria-label={imageUrl ? 'Change photo' : 'Select photo'}
           className={cn(
             'flex aspect-square w-full items-center justify-center bg-surface-input md:aspect-auto md:h-full md:w-3/5',
             isDragging && 'bg-border',
           )}
         >
-          {preview ? (
-            <img src={preview} alt="" className="size-full object-contain" />
+          {imageUrl ? (
+            <img src={imageUrl} alt="" className="size-full object-contain" />
           ) : (
             <span className="flex flex-col items-center gap-3 text-secondary">
               <img src={uploadIcon} alt="" width={64} height={64} />
