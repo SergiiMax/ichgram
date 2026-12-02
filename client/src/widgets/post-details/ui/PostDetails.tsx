@@ -1,6 +1,8 @@
 import { CommentItem, useGetCommentsInfiniteQuery } from '@/entities/comment';
 import { useGetPostQuery } from '@/entities/post';
+import { useGetMeQuery } from '@/entities/viewer';
 import { AddCommentForm } from '@/features/add-comment';
+import { DeleteCommentButton } from '@/features/delete-comment';
 import { LikeButton } from '@/features/like-post';
 import { getErrorCode } from '@/shared/api';
 import { postCommentIcon } from '@/shared/assets';
@@ -16,6 +18,7 @@ interface PostDetailsProps {
 }
 
 export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
+  const { data: me } = useGetMeQuery();
   const { data: post, isLoading, error } = useGetPostQuery(postId);
   const {
     data: commentsData,
@@ -45,6 +48,7 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
 
   const comments = commentsData?.pages.flatMap((page) => page.comments) ?? [];
   const authorPath = generatePath(ROUTES.profile, { username: post.author.username });
+  const isPostAuthor = me?.id === post.author.id;
 
   return (
     <article className="flex flex-col bg-white md:h-164 md:flex-row">
@@ -93,7 +97,16 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
 
           <ul className="flex flex-col gap-4">
             {comments.map((comment) => (
-              <CommentItem key={comment.id} comment={comment} onNavigate={onNavigate} />
+              <CommentItem
+                key={comment.id}
+                comment={comment}
+                onNavigate={onNavigate}
+                footer={
+                  (isPostAuthor || me?.id === comment.author.id) && (
+                    <DeleteCommentButton commentId={comment.id} postId={post.id} />
+                  )
+                }
+              />
             ))}
           </ul>
           <div ref={sentinelRef} aria-hidden="true" />
