@@ -29,7 +29,7 @@ export function CreatePostModal() {
       title="Create new post"
       hideHeader
       onClose={() => dispatch(createPostClosed())}
-      className="md:max-w-228"
+      size="lg"
     >
       <PostForm
         title="Create new post"

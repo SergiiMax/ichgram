@@ -10,12 +10,7 @@ export function PostModal() {
   if (!postId) return null;
 
   return (
-    <Modal
-      title="Post"
-      hideHeader
-      onClose={() => dispatch(postModalClosed())}
-      className="md:max-w-228"
-    >
+    <Modal title="Post" hideHeader onClose={() => dispatch(postModalClosed())} size="lg">
       <PostDetails postId={postId} />
     </Modal>
   );

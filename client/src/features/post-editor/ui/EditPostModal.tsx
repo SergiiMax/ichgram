@@ -26,7 +26,7 @@ export function EditPostModal() {
   };
 
   return (
-    <Modal title="Edit post" hideHeader onClose={close} className="md:max-w-228">
+    <Modal title="Edit post" hideHeader onClose={close} size="lg">
       {post ? (
         <PostForm
           title="Edit post"
