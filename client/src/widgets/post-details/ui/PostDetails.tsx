@@ -21,13 +21,19 @@ interface PostDetailsProps {
 
 export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
   const { data: me } = useGetMeQuery();
-  const { data: post, isLoading, error } = useGetPostQuery(postId);
+  const {
+    data: post,
+    isLoading,
+    error,
+  } = useGetPostQuery(postId, {
+    refetchOnMountOrArgChange: true,
+  });
   const {
     data: commentsData,
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useGetCommentsInfiniteQuery(postId);
+  } = useGetCommentsInfiniteQuery(postId, { refetchOnMountOrArgChange: true });
   const sentinelRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
   const commentFormRef = useRef<AddCommentFormHandle>(null);
 
