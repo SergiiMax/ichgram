@@ -5,7 +5,7 @@ type ModalSize = 'sm' | 'lg';
 
 const SIZE_CLASSES: Record<ModalSize, string> = {
   sm: 'm-auto w-full max-w-[calc(100%-2rem)] rounded-xl sm:max-w-100',
-  lg: 'm-0 h-dvh max-h-none w-full max-w-none md:m-auto md:h-auto md:max-h-[calc(100dvh-2rem)] md:max-w-228 md:rounded-xl',
+  lg: 'm-0 h-dvh max-h-none w-full max-w-none md:m-auto md:h-fit md:max-h-[calc(100dvh-2rem)] md:max-w-228 md:rounded-xl',
 };
 
 interface ModalProps {
