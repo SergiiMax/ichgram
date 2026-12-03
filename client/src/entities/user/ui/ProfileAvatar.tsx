@@ -16,7 +16,7 @@ export function ProfileAvatar({ src, username, size, className }: ProfileAvatarP
         className,
       )}
     >
-      <span className="rounded-full bg-white p-1">
+      <span className="flex rounded-full bg-white p-1">
         <Avatar src={src} username={username} size={size} />
       </span>
     </span>
