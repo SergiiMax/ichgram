@@ -82,5 +82,6 @@ describe('posts', () => {
 
     expect(follow.body).toEqual({ isFollowing: true, followersCount: 1 });
     expect(feed.body.posts.map((post: { caption: string }) => post.caption)).toEqual(['From Anna']);
+    expect(feed.body.posts[0].author.isFollowing).toBe(true);
   });
 });

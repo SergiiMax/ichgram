@@ -158,8 +158,12 @@ export async function getFeed(viewerId: string, { cursor, limit }: PaginationQue
     viewerId,
     page.items.map((post) => post.id),
   );
+  const followed = new Set(followedIds.map((id) => id.toString()));
   return {
-    posts: page.items.map((post) => toPost(post, post.author, liked.has(post.id))),
+    posts: page.items.map((post) => {
+      const dto = toPost(post, post.author, liked.has(post.id));
+      return { ...dto, author: { ...dto.author, isFollowing: followed.has(post.author.id) } };
+    }),
     nextCursor: page.nextCursor,
   };
 }
