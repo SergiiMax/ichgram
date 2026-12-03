@@ -1,15 +1,30 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '@/shared/lib';
 
+type ModalSize = 'sm' | 'lg';
+
+const SIZE_CLASSES: Record<ModalSize, string> = {
+  sm: 'm-auto w-full max-w-[calc(100%-2rem)] rounded-xl sm:max-w-100',
+  lg: 'm-0 h-dvh max-h-none w-full max-w-none md:m-auto md:h-auto md:max-h-[calc(100dvh-2rem)] md:max-w-228 md:rounded-xl',
+};
+
 interface ModalProps {
   title: string;
   onClose: () => void;
   children?: ReactNode;
   hideHeader?: boolean;
+  size?: ModalSize;
   className?: string;
 }
 
-export function Modal({ title, onClose, children, hideHeader = false, className }: ModalProps) {
+export function Modal({
+  title,
+  onClose,
+  children,
+  hideHeader = false,
+  size = 'sm',
+  className,
+}: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -28,10 +43,7 @@ export function Modal({ title, onClose, children, hideHeader = false, className 
       aria-label={hideHeader ? title : undefined}
       onClose={onClose}
       onClick={handleClick}
-      className={cn(
-        'm-auto w-full max-w-[calc(100%-2rem)] rounded-xl bg-white backdrop:bg-overlay sm:max-w-100',
-        className,
-      )}
+      className={cn('bg-white backdrop:bg-overlay', SIZE_CLASSES[size], className)}
     >
       {hideHeader ? (
         <>
@@ -40,7 +52,7 @@ export function Modal({ title, onClose, children, hideHeader = false, className 
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="fixed top-3 right-4 text-3xl text-white"
+            className="fixed top-2 left-2 z-10 flex size-9 items-center justify-center rounded-full bg-white/80 text-2xl md:top-3 md:right-4 md:left-auto md:size-auto md:bg-transparent md:text-3xl md:text-white"
           >
             ×
           </button>
