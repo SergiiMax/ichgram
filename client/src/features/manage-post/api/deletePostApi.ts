@@ -10,7 +10,7 @@ export const deletePostApi = baseApi.injectEndpoints({
     deletePost: build.mutation<void, DeletePostArgs>({
       query: ({ postId }) => ({ url: `/posts/${postId}`, method: 'DELETE' }),
       invalidatesTags: (_result, error, { username }) =>
-        error ? [] : [{ type: 'UserPosts', id: username }, 'Me'],
+        error ? [] : [{ type: 'UserPosts', id: username }, 'Me', 'Feed'],
     }),
   }),
 });
