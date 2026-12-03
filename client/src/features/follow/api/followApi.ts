@@ -1,3 +1,4 @@
+import { postApi } from '@/entities/post';
 import { userApi } from '@/entities/user';
 import { baseApi } from '@/shared/api';
 
@@ -32,6 +33,14 @@ export const followApi = baseApi.injectEndpoints({
             ),
           );
 
+        const feedPatch = dispatch(
+          postApi.util.updateQueryData('getFeed', undefined, (draft) => {
+            for (const post of draft.pages.flatMap((page) => page.posts)) {
+              if (post.author.username === username) post.author.isFollowing = follow;
+            }
+          }),
+        );
+
         const patch = dispatch(
           userApi.util.updateQueryData('getProfile', username, (draft) => {
             draft.isFollowing = follow;
@@ -49,6 +58,7 @@ export const followApi = baseApi.injectEndpoints({
         } catch {
           patch.undo();
           listPatches.forEach((listPatch) => listPatch.undo());
+          feedPatch.undo();
         }
       },
       invalidatesTags: (result) => (result ? ['Me', 'Feed'] : []),

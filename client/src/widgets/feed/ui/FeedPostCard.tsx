@@ -7,6 +7,8 @@ import { postCommentIcon } from '@/shared/assets';
 import { ROUTES } from '@/shared/config';
 import { formatCount, formatTimeAgo } from '@/shared/lib';
 import { postModalOpened } from '@/shared/model';
+import { useGetMeQuery } from '@/entities/viewer';
+import { FollowButton } from '@/features/follow';
 
 const MIN_RATIO = 4 / 5;
 const MAX_RATIO = 1.91;
@@ -18,9 +20,11 @@ interface FeedPostCardProps {
 
 export function FeedPostCard({ post, isPriority = false }: FeedPostCardProps) {
   const dispatch = useDispatch();
+  const { data: me } = useGetMeQuery();
   const authorPath = generatePath(ROUTES.profile, { username: post.author.username });
   const ratio = Math.min(Math.max(post.image.width / post.image.height, MIN_RATIO), MAX_RATIO);
   const openPost = () => dispatch(postModalOpened(post.id));
+  const canFollow = me?.id !== post.author.id && post.author.isFollowing === false;
 
   return (
     <article className="border-b border-border pb-6">
@@ -35,6 +39,16 @@ export function FeedPostCard({ post, isPriority = false }: FeedPostCardProps) {
         <time dateTime={post.createdAt} className="text-secondary">
           {formatTimeAgo(post.createdAt)}
         </time>
+        {canFollow && (
+          <>
+            <span className="text-secondary">•</span>
+            <FollowButton
+              username={post.author.username}
+              isFollowing={false}
+              className="h-auto bg-transparent px-0 text-primary hover:bg-transparent hover:text-primary-hover"
+            />
+          </>
+        )}
       </header>
 
       <button
