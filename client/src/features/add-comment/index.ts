@@ -1,1 +1,1 @@
-export { AddCommentForm } from './ui/AddCommentForm';
+export { AddCommentForm, type AddCommentFormHandle } from './ui/AddCommentForm';

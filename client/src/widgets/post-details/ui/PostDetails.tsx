@@ -1,7 +1,7 @@
 import { CommentItem, useGetCommentsInfiniteQuery } from '@/entities/comment';
 import { useGetPostQuery } from '@/entities/post';
 import { useGetMeQuery } from '@/entities/viewer';
-import { AddCommentForm } from '@/features/add-comment';
+import { AddCommentForm, type AddCommentFormHandle } from '@/features/add-comment';
 import { DeleteCommentButton } from '@/features/delete-comment';
 import { CommentLikeButton } from '@/features/like-comment';
 import { LikeButton } from '@/features/like-post';
@@ -29,7 +29,7 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
     fetchNextPage,
   } = useGetCommentsInfiniteQuery(postId);
   const sentinelRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
-  const commentInputRef = useRef<HTMLInputElement>(null);
+  const commentFormRef = useRef<AddCommentFormHandle>(null);
 
   if (isLoading) {
     return (
@@ -132,7 +132,7 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
             <LikeButton postId={post.id} isLiked={post.isLiked} />
             <button
               type="button"
-              onClick={() => commentInputRef.current?.focus()}
+              onClick={() => commentFormRef.current?.focus()}
               aria-label="Comment"
               className="hover:opacity-60"
             >
@@ -145,7 +145,7 @@ export function PostDetails({ postId, onNavigate }: PostDetailsProps) {
             {formatTimeAgo(post.createdAt)}
           </time>
         </footer>
-        <AddCommentForm postId={post.id} ref={commentInputRef} />
+        <AddCommentForm postId={post.id} ref={commentFormRef} />
       </div>
     </article>
   );
