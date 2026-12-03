@@ -1,5 +1,5 @@
 import { baseApi } from '@/shared/api';
-import type { FollowListArgs, FollowListPage, Profile } from '../model/types';
+import type { FollowListArgs, FollowListPage, Profile, UserPreview } from '../model/types';
 
 const FOLLOW_LIST_PAGE_SIZE = 20;
 
@@ -26,7 +26,11 @@ export const userApi = baseApi.injectEndpoints({
       }),
       providesTags: ['FollowList'],
     }),
+    searchUsers: build.query<UserPreview[], string>({
+      query: (q) => ({ url: '/users/search', params: { q } }),
+      transformResponse: (response: { users: UserPreview[] }) => response.users,
+    }),
   }),
 });
 
-export const { useGetProfileQuery, useGetFollowListInfiniteQuery } = userApi;
+export const { useGetProfileQuery, useGetFollowListInfiniteQuery, useSearchUsersQuery } = userApi;

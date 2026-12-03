@@ -1,4 +1,9 @@
-export { useGetFollowListInfiniteQuery, useGetProfileQuery, userApi } from './api/userApi';
+export {
+  useGetFollowListInfiniteQuery,
+  useGetProfileQuery,
+  userApi,
+  useSearchUsersQuery,
+} from './api/userApi';
 export type {
   FollowListArgs,
   FollowListType,
