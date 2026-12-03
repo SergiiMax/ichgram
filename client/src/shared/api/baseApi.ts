@@ -6,6 +6,6 @@ export const baseApi = createApi({
   baseQuery: baseQueryWithReauth,
   refetchOnFocus: true,
   refetchOnReconnect: true,
-  tagTypes: ['Me', 'Profile', 'UserPosts', 'FollowList', 'Post', 'Comments'],
+  tagTypes: ['Me', 'Profile', 'UserPosts', 'FollowList', 'Post', 'Comments', 'Feed'],
   endpoints: () => ({}),
 });

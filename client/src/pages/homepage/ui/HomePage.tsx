@@ -1,9 +1,10 @@
 import { PageContainer } from '@/shared/ui';
+import { Feed } from '@/widgets/feed';
 
 export function HomePage() {
   return (
-    <PageContainer size="feed">
-      <h1 className="text-xl font-semibold">Home Page</h1>
+    <PageContainer size="feed" className="md:pt-6">
+      <Feed />
     </PageContainer>
   );
 }

@@ -28,6 +28,14 @@ export const likePostApi = baseApi.injectEndpoints({
           dispatch(
             postApi.util.updateQueryData('getPost', postId, (draft) => applyLike(draft, like)),
           ),
+          dispatch(
+            postApi.util.updateQueryData('getFeed', undefined, (draft) => {
+              const post = draft.pages
+                .flatMap((page) => page.posts)
+                .find((item) => item.id === postId);
+              if (post) applyLike(post, like);
+            }),
+          ),
           ...postApi.util.selectCachedArgsForQuery(getState(), 'getUserPosts').map((username) =>
             dispatch(
               postApi.util.updateQueryData('getUserPosts', username, (draft) => {

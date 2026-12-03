@@ -51,7 +51,7 @@ export const followApi = baseApi.injectEndpoints({
           listPatches.forEach((listPatch) => listPatch.undo());
         }
       },
-      invalidatesTags: (result) => (result ? ['Me'] : []),
+      invalidatesTags: (result) => (result ? ['Me', 'Feed'] : []),
     }),
   }),
 });

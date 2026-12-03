@@ -16,6 +16,7 @@ export const editPostApi = baseApi.injectEndpoints({
           ? [
               { type: 'Post', id: postId },
               { type: 'UserPosts', id: result.author.username },
+              'Feed',
             ]
           : [],
     }),
