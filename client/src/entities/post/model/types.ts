@@ -24,3 +24,7 @@ export interface PostsPage {
   posts: Post[];
   nextCursor: string | null;
 }
+
+export interface ExplorePage {
+  posts: Post[];
+}

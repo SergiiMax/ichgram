@@ -1,8 +1,10 @@
 import { baseApi } from '@/shared/api';
-import type { Post, PostsPage } from '../model/types';
+import type { ExplorePage, Post, PostsPage } from '../model/types';
 
 const PAGE_SIZE = 12;
 const FEED_PAGE_SIZE = 10;
+const EXPLORE_PAGE_SIZE = 25;
+const EXPLORE_MAX_SEEN = 200;
 
 export const postApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -33,7 +35,30 @@ export const postApi = baseApi.injectEndpoints({
       }),
       providesTags: ['Feed'],
     }),
+    getExplore: build.infiniteQuery<ExplorePage, void, string[]>({
+      infiniteQueryOptions: {
+        initialPageParam: [],
+        getNextPageParam: (lastPage, _allPages, lastPageParam) => {
+          if (lastPage.posts.length < EXPLORE_PAGE_SIZE) return undefined;
+          const seen = [...lastPageParam, ...lastPage.posts.map((post) => post.id)];
+          return seen.length > EXPLORE_MAX_SEEN ? undefined : seen;
+        },
+      },
+      query: ({ pageParam: seen }) => ({
+        url: '/posts/explore',
+        params:
+          seen.length > 0
+            ? { limit: EXPLORE_PAGE_SIZE, exclude: seen.join(',') }
+            : { limit: EXPLORE_PAGE_SIZE },
+      }),
+      keepUnusedDataFor: 0,
+    }),
   }),
 });
 
-export const { useGetPostQuery, useGetUserPostsInfiniteQuery, useGetFeedInfiniteQuery } = postApi;
+export const {
+  useGetPostQuery,
+  useGetUserPostsInfiniteQuery,
+  useGetFeedInfiniteQuery,
+  useGetExploreInfiniteQuery,
+} = postApi;
