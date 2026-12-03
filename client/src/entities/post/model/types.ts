@@ -16,7 +16,7 @@ export interface Post {
   likesCount: number;
   commentsCount: number;
   createdAt: string;
-  author: UserPreview;
+  author: UserPreview & { isFollowing?: boolean };
   isLiked: boolean;
 }
 
