@@ -1,9 +1,10 @@
 import { PageContainer } from '@/shared/ui';
+import { ExploreGrid } from '@/widgets/explore-grid';
 
 export function ExplorePage() {
   return (
-    <PageContainer size="explore">
-      <h1 className="text-xl font-semibold">Explore Page</h1>
+    <PageContainer size="explore" className="md:pt-6">
+      <ExploreGrid />
     </PageContainer>
   );
 }
