@@ -1,0 +1,69 @@
+import { Fragment } from 'react';
+import { useGetConversationsQuery } from '@/entities/conversation';
+import {
+  formatMessageDate,
+  isNewBlock,
+  MessageBubble,
+  useGetMessagesInfiniteQuery,
+} from '@/entities/message';
+import { useGetMeQuery } from '@/entities/viewer';
+import { Spinner } from '@/shared/ui';
+import { ChatHeader } from './ChatHeader';
+import { ChatIntro } from './ChatIntro';
+
+interface ChatWindowProps {
+  conversationId: string;
+}
+
+export function ChatWindow({ conversationId }: ChatWindowProps) {
+  const { data: me } = useGetMeQuery();
+  const { data: conversations, isFetching: isListFetching } = useGetConversationsQuery();
+  const { data, isLoading, isError, hasNextPage } = useGetMessagesInfiniteQuery(conversationId);
+
+  const conversation = conversations?.find((item) => item.id === conversationId);
+
+  if (isError || (conversations && !conversation && !isListFetching)) {
+    return (
+      <p className="flex h-full items-center justify-center text-secondary">
+        Conversation not found
+      </p>
+    );
+  }
+
+  if (!me || !conversation || isLoading) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <Spinner />
+      </div>
+    );
+  }
+
+  const { user } = conversation;
+  const messages = data?.pages.flatMap((page) => page.messages).reverse() ?? [];
+
+  return (
+    <section className="flex h-full flex-col">
+      <ChatHeader user={user} />
+
+      <div className="flex-1 overflow-y-auto px-4 pb-4 md:px-6">
+        {!hasNextPage && <ChatIntro user={user} />}
+
+        <ol className="flex flex-col gap-2">
+          {messages.map((message, index) => {
+            const isMine = message.senderId === me.id;
+            return (
+              <Fragment key={message.id}>
+                {isNewBlock(message.createdAt, messages[index - 1]?.createdAt) && (
+                  <li className="py-4 text-center text-xs font-medium text-secondary">
+                    <time dateTime={message.createdAt}>{formatMessageDate(message.createdAt)}</time>
+                  </li>
+                )}
+                <MessageBubble message={message} author={isMine ? me : user} isMine={isMine} />
+              </Fragment>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}

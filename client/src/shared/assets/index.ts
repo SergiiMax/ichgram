@@ -22,3 +22,4 @@ export { default as emojiIcon } from './icons/emoji.svg';
 export { default as moreIcon } from './icons/more.svg';
 export { default as uploadIcon } from './icons/upload.svg';
 export { default as seenAllIcon } from './icons/seen_all.svg';
+export { default as backIcon } from './icons/back.svg';
