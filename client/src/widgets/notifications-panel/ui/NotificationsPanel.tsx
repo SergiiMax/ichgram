@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { panelClosed, selectOpenPanel } from '@/shared/model';
 import { SidePanel } from '@/shared/ui';
+import { NotificationsList } from './NotificationsList';
 
 export function NotificationsPanel() {
   const openPanel = useSelector(selectOpenPanel);
@@ -10,7 +11,9 @@ export function NotificationsPanel() {
 
   return (
     <SidePanel title="Notifications" onClose={() => dispatch(panelClosed())}>
-      <p className="text-sm text-secondary">Your notifications will appear here.</p>
+      <div className="-mx-4 min-h-0 flex-1 overflow-y-auto md:-mx-6">
+        <NotificationsList />
+      </div>
     </SidePanel>
   );
 }
