@@ -8,10 +8,12 @@ import { BottomNav, MobileHeader, Sidebar } from '@/widgets/sidebar';
 import { PostModal } from '@/widgets/post-details';
 import { CreatePostModal, EditPostModal } from '@/features/post-editor';
 import { createPostClosed, editPostClosed, panelClosed, postModalClosed } from '@/shared/model';
+import { useSocketConnection } from '@/shared/api';
 
 export function AppLayout() {
   const dispatch = useDispatch();
   const { key } = useLocation();
+  useSocketConnection();
 
   useEffect(() => {
     dispatch(panelClosed());
