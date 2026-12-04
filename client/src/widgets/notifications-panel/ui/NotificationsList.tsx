@@ -17,16 +17,15 @@ export function NotificationsList() {
     useGetNotificationsInfiniteQuery(undefined, { refetchOnMountOrArgChange: true });
   const [markAllRead] = useMarkAllReadMutation();
   const sentinelRef = useInfiniteScroll(fetchNextPage, hasNextPage && !isFetchingNextPage);
-  const isMarkedRef = useRef(false);
-
+  const markedIdRef = useRef<string | null>(null);
   const notifications = data?.pages.flatMap((page) => page.notifications) ?? [];
-  const hasUnread = notifications.some((notification) => !notification.read);
+  const newestUnreadId = notifications.find((notification) => !notification.read)?.id ?? null;
 
   useEffect(() => {
-    if (isMarkedRef.current || isFetching || !hasUnread) return;
-    isMarkedRef.current = true;
+    if (isFetching || !newestUnreadId || newestUnreadId === markedIdRef.current) return;
+    markedIdRef.current = newestUnreadId;
     void markAllRead();
-  }, [isFetching, hasUnread, markAllRead]);
+  }, [isFetching, newestUnreadId, markAllRead]);
 
   if (isLoading) {
     return (

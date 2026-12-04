@@ -16,6 +16,7 @@ import { cn } from '@/shared/lib';
 import { createPostOpened, panelToggled, selectOpenPanel } from '@/shared/model';
 import { Avatar } from '@/shared/ui';
 import { EXPLORE_LINK, HOME_LINK, MESSAGES_LINK, type NavLinkItem } from '../model/links';
+import { useGetUnreadCountQuery } from '@/entities/notification';
 
 const ITEM_CLASSES =
   'flex h-12 items-center gap-4 rounded-lg px-3 text-base transition-colors hover:bg-surface-muted';
@@ -48,10 +49,18 @@ interface SidebarButtonProps {
   icon: string;
   activeIcon?: string;
   isActive?: boolean;
+  hasBadge?: boolean;
   onClick?: () => void;
 }
 
-function SidebarButton({ label, icon, activeIcon, isActive = false, onClick }: SidebarButtonProps) {
+function SidebarButton({
+  label,
+  icon,
+  activeIcon,
+  isActive = false,
+  hasBadge = false,
+  onClick,
+}: SidebarButtonProps) {
   return (
     <button
       type="button"
@@ -59,9 +68,21 @@ function SidebarButton({ label, icon, activeIcon, isActive = false, onClick }: S
       aria-label={label}
       className={cn(ITEM_CLASSES, 'w-full text-left', isActive && 'font-bold')}
     >
-      <img src={isActive && activeIcon ? activeIcon : icon} alt="" width={24} height={24} />
+      <span className="relative">
+        <img src={isActive && activeIcon ? activeIcon : icon} alt="" width={24} height={24} />
+        {hasBadge && <UnreadDot />}
+      </span>
+
       <span className={LABEL_CLASSES}>{label}</span>
     </button>
+  );
+}
+
+function UnreadDot() {
+  return (
+    <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-error ring-2 ring-white">
+      <span className="sr-only">New notifications</span>
+    </span>
   );
 }
 
@@ -70,6 +91,7 @@ export function Sidebar() {
   const openPanel = useSelector(selectOpenPanel);
   const dispatch = useDispatch();
   const isPanelOpen = openPanel !== null;
+  const { data: unreadCount = 0 } = useGetUnreadCountQuery();
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-sidebar-narrow shrink-0 flex-col border-r border-border px-3 pt-7 pb-6 md:flex lg:w-sidebar">
@@ -92,6 +114,7 @@ export function Sidebar() {
           icon={notificationsIcon}
           activeIcon={notificationsActiveIcon}
           isActive={openPanel === 'notifications'}
+          hasBadge={unreadCount > 0}
           onClick={() => dispatch(panelToggled('notifications'))}
         />
         <SidebarButton

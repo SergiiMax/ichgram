@@ -9,10 +9,12 @@ import {
 } from '@/shared/assets';
 import { ROUTES } from '@/shared/config';
 import { panelToggled, selectOpenPanel } from '@/shared/model';
+import { useGetUnreadCountQuery } from '@/entities/notification';
 
 export function MobileHeader() {
   const openPanel = useSelector(selectOpenPanel);
   const dispatch = useDispatch();
+  const { data: unreadCount = 0 } = useGetUnreadCountQuery();
 
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-border bg-white px-4 md:hidden">
@@ -29,6 +31,7 @@ export function MobileHeader() {
           />
         </button>
         <button
+          className="relative"
           type="button"
           aria-label="Notifications"
           onClick={() => dispatch(panelToggled('notifications'))}
@@ -39,6 +42,11 @@ export function MobileHeader() {
             width={24}
             height={24}
           />
+          {unreadCount > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-error ring-2 ring-white">
+              <span className="sr-only">New notifications</span>
+            </span>
+          )}
         </button>
       </div>
     </header>
