@@ -1,13 +1,12 @@
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { fetchBaseQuery, type BaseQueryFn, type FetchArgs } from '@reduxjs/toolkit/query';
 import { baseApi } from './baseApi';
+import { refreshSession } from './refreshSession';
 
 const rawBaseQuery = fetchBaseQuery({ baseUrl: '/api/v1', credentials: 'include' });
 
 const SESSION_URL = '/auth/me';
 const NO_REFRESH_URLS = ['/auth/login', '/auth/register', '/auth/refresh'];
-
-let refreshPromise: Promise<boolean> | null = null;
 
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
@@ -21,18 +20,7 @@ export const baseQueryWithReauth: BaseQueryFn<
     return result;
   }
 
-  refreshPromise ??= (async () => {
-    const refreshResult = await rawBaseQuery(
-      { url: '/auth/refresh', method: 'POST' },
-      api,
-      extraOptions,
-    );
-    return !refreshResult.error;
-  })().finally(() => {
-    refreshPromise = null;
-  });
-
-  const refreshed = await refreshPromise;
+  const refreshed = await refreshSession();
   if (refreshed) {
     result = await rawBaseQuery(args, api, extraOptions);
   } else if (url !== SESSION_URL) {
