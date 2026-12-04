@@ -1,8 +1,30 @@
 import { useParams } from 'react-router';
+import { ChatList } from '@/widgets/chat-list';
+import { cn } from '@/shared/lib';
 
 export function MessagesPage() {
   const { conversationId } = useParams();
+
   return (
-    <h1 className="text-xl font-semibold">Messages{conversationId ? `: ${conversationId}` : ''}</h1>
+    <div className="-mx-4 -my-6 flex h-[calc(100dvh-6.5rem)] md:h-dvh">
+      <div
+        className={cn(
+          'w-full md:block md:w-80 md:shrink-0 md:border-r md:border-border lg:w-panel',
+          conversationId && 'hidden',
+        )}
+      >
+        <ChatList />
+      </div>
+
+      <div className={cn('min-w-0 flex-1', !conversationId && 'hidden md:block')}>
+        {conversationId ? (
+          <p className="p-6">Chat {conversationId}</p>
+        ) : (
+          <p className="flex h-full items-center justify-center text-secondary">
+            Select a chat to start messaging
+          </p>
+        )}
+      </div>
+    </div>
   );
 }

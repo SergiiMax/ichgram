@@ -16,6 +16,7 @@ export const baseApi = createApi({
     'Feed',
     'Notifications',
     'UnreadCount',
+    'Conversations',
   ],
   endpoints: () => ({}),
 });

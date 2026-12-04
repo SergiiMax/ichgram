@@ -9,6 +9,7 @@ import { FollowButton } from '@/features/follow';
 import { FollowListModal } from './FollowListModal';
 import { useState } from 'react';
 import { LogoutButton } from '@/features/auth';
+import { MessageButton } from '@/features/start-conversation';
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -70,13 +71,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
                 isFollowing={profile.isFollowing}
                 className="flex-1 md:w-33 md:flex-none"
               />
-
-              <Link
-                to={ROUTES.messages}
-                className={buttonClasses('secondary', 'flex-1 md:w-47 md:flex-none')}
-              >
-                Message
-              </Link>
+              <MessageButton userId={profile.id} className="flex-1 md:w-47 md:flex-none" />
             </>
           )}
         </div>
