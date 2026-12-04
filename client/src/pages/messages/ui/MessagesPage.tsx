@@ -1,6 +1,7 @@
 import { useParams } from 'react-router';
 import { ChatList } from '@/widgets/chat-list';
 import { cn } from '@/shared/lib';
+import { ChatWindow } from '@/widgets/chat-window';
 
 export function MessagesPage() {
   const { conversationId } = useParams();
@@ -18,7 +19,7 @@ export function MessagesPage() {
 
       <div className={cn('min-w-0 flex-1', !conversationId && 'hidden md:block')}>
         {conversationId ? (
-          <p className="p-6">Chat {conversationId}</p>
+          <ChatWindow key={conversationId} conversationId={conversationId} />
         ) : (
           <p className="flex h-full items-center justify-center text-secondary">
             Select a chat to start messaging
