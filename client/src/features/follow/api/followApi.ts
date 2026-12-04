@@ -1,6 +1,7 @@
 import { postApi } from '@/entities/post';
 import { userApi } from '@/entities/user';
 import { baseApi } from '@/shared/api';
+import { notificationApi } from '@/entities/notification';
 
 interface ToggleFollowArgs {
   username: string;
@@ -41,6 +42,16 @@ export const followApi = baseApi.injectEndpoints({
           }),
         );
 
+        const notificationsPatch = dispatch(
+          notificationApi.util.updateQueryData('getNotifications', undefined, (draft) => {
+            for (const notification of draft.pages.flatMap((page) => page.notifications)) {
+              if (notification.sender.username === username) {
+                notification.sender.isFollowing = follow;
+              }
+            }
+          }),
+        );
+
         const patch = dispatch(
           userApi.util.updateQueryData('getProfile', username, (draft) => {
             draft.isFollowing = follow;
@@ -59,6 +70,7 @@ export const followApi = baseApi.injectEndpoints({
           patch.undo();
           listPatches.forEach((listPatch) => listPatch.undo());
           feedPatch.undo();
+          notificationsPatch.undo();
         }
       },
       invalidatesTags: (result) => (result ? ['Me', 'Feed'] : []),
