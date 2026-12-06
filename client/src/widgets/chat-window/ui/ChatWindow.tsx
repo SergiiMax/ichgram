@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useLayoutEffect, useRef } from 'react';
 import { useGetConversationsQuery } from '@/entities/conversation';
 import {
   formatMessageDate,
@@ -7,6 +7,7 @@ import {
   useGetMessagesInfiniteQuery,
 } from '@/entities/message';
 import { useGetMeQuery } from '@/entities/viewer';
+import { useInfiniteScroll } from '@/shared/lib';
 import { Spinner } from '@/shared/ui';
 import { ChatHeader } from './ChatHeader';
 import { ChatIntro } from './ChatIntro';
@@ -18,9 +19,39 @@ interface ChatWindowProps {
 export function ChatWindow({ conversationId }: ChatWindowProps) {
   const { data: me } = useGetMeQuery();
   const { data: conversations, isFetching: isListFetching } = useGetConversationsQuery();
-  const { data, isLoading, isError, hasNextPage } = useGetMessagesInfiniteQuery(conversationId);
+  const { data, isLoading, isError, hasNextPage, isFetchingNextPage, fetchNextPage } =
+    useGetMessagesInfiniteQuery(conversationId);
 
   const conversation = conversations?.find((item) => item.id === conversationId);
+  const isReady = Boolean(me && conversation && data);
+  const pagesCount = data?.pages.length ?? 0;
+  const newestId = data?.pages[0]?.messages[0]?.id;
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const prevPagesCountRef = useRef(0);
+  const prevScrollHeightRef = useRef(0);
+  const sentinelRef = useInfiniteScroll(
+    fetchNextPage,
+    isReady && hasNextPage && !isFetchingNextPage,
+  );
+
+  useLayoutEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const olderPageAdded = prevPagesCountRef.current > 0 && pagesCount > prevPagesCountRef.current;
+
+    if (olderPageAdded) {
+      container.scrollTop += container.scrollHeight - prevScrollHeightRef.current;
+    } else {
+      container.scrollTop = container.scrollHeight;
+    }
+    prevPagesCountRef.current = pagesCount;
+  }, [isReady, pagesCount, newestId]);
+
+  useLayoutEffect(() => {
+    prevScrollHeightRef.current = scrollRef.current?.scrollHeight ?? 0;
+  });
 
   if (isError || (conversations && !conversation && !isListFetching)) {
     return (
@@ -45,8 +76,17 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
     <section className="flex h-full flex-col">
       <ChatHeader user={user} />
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4 md:px-6">
-        {!hasNextPage && <ChatIntro user={user} />}
+      <div
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto px-4 pb-4 [overflow-anchor:none] md:px-6"
+      >
+        {hasNextPage ? (
+          <div ref={sentinelRef} className="flex justify-center py-4">
+            {isFetchingNextPage && <Spinner />}
+          </div>
+        ) : (
+          <ChatIntro user={user} />
+        )}
 
         <ol className="flex flex-col gap-2">
           {messages.map((message, index) => {
