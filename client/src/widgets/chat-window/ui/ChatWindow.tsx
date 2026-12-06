@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef } from 'react';
+import { Fragment, useLayoutEffect, useRef, type UIEvent } from 'react';
 import { useGetConversationsQuery } from '@/entities/conversation';
 import {
   formatMessageDate,
@@ -11,6 +11,8 @@ import { useInfiniteScroll } from '@/shared/lib';
 import { Spinner } from '@/shared/ui';
 import { ChatHeader } from './ChatHeader';
 import { ChatIntro } from './ChatIntro';
+
+const BOTTOM_THRESHOLD = 100;
 
 interface ChatWindowProps {
   conversationId: string;
@@ -25,11 +27,14 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
   const conversation = conversations?.find((item) => item.id === conversationId);
   const isReady = Boolean(me && conversation && data);
   const pagesCount = data?.pages.length ?? 0;
-  const newestId = data?.pages[0]?.messages[0]?.id;
+  const newest = data?.pages[0]?.messages[0];
+  const newestId = newest?.id;
+  const isNewestMine = newest?.senderId === me?.id;
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const prevPagesCountRef = useRef(0);
   const prevScrollHeightRef = useRef(0);
+  const isAtBottomRef = useRef(true);
   const sentinelRef = useInfiniteScroll(
     fetchNextPage,
     isReady && hasNextPage && !isFetchingNextPage,
@@ -39,19 +44,25 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
     const container = scrollRef.current;
     if (!container) return;
 
-    const olderPageAdded = prevPagesCountRef.current > 0 && pagesCount > prevPagesCountRef.current;
+    const isFirstRender = prevPagesCountRef.current === 0;
+    const olderPageAdded = !isFirstRender && pagesCount > prevPagesCountRef.current;
 
     if (olderPageAdded) {
       container.scrollTop += container.scrollHeight - prevScrollHeightRef.current;
-    } else {
+    } else if (isFirstRender || isAtBottomRef.current || isNewestMine) {
       container.scrollTop = container.scrollHeight;
     }
     prevPagesCountRef.current = pagesCount;
-  }, [isReady, pagesCount, newestId]);
+  }, [isReady, pagesCount, newestId, isNewestMine]);
 
   useLayoutEffect(() => {
     prevScrollHeightRef.current = scrollRef.current?.scrollHeight ?? 0;
   });
+
+  const handleScroll = (event: UIEvent<HTMLDivElement>) => {
+    const { scrollHeight, scrollTop, clientHeight } = event.currentTarget;
+    isAtBottomRef.current = scrollHeight - scrollTop - clientHeight < BOTTOM_THRESHOLD;
+  };
 
   if (isError || (conversations && !conversation && !isListFetching)) {
     return (
@@ -78,6 +89,7 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
 
       <div
         ref={scrollRef}
+        onScroll={handleScroll}
         className="flex-1 overflow-y-auto px-4 pb-4 [overflow-anchor:none] md:px-6"
       >
         {hasNextPage ? (
