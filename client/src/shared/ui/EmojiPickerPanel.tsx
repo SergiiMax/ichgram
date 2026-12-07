@@ -24,6 +24,7 @@ function Row({ children, ...props }: EmojiPickerListRowProps) {
 function Emoji({ emoji, ...props }: EmojiPickerListEmojiProps) {
   return (
     <button
+      type="button"
       className="flex size-8 items-center justify-center rounded-md text-xl data-active:bg-surface-muted"
       {...props}
     >

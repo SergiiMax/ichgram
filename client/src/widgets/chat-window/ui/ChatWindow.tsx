@@ -65,7 +65,7 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
     isAtBottomRef.current = scrollHeight - scrollTop - clientHeight < BOTTOM_THRESHOLD;
   };
 
-  if (isError || (conversations && !conversation && !isListFetching)) {
+  if ((isError && !data) || (conversations && !conversation && !isListFetching)) {
     return (
       <p className="flex h-full items-center justify-center text-secondary">
         Conversation not found

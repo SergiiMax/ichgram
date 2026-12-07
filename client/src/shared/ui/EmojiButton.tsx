@@ -47,6 +47,9 @@ export function EmojiButton({ onSelect, placement = 'top', size = 24 }: EmojiBut
       </button>
       {isOpen && (
         <div
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') event.preventDefault();
+          }}
           className={cn(
             'absolute left-0 z-10',
             placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
