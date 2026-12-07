@@ -27,7 +27,7 @@ export function FeedPostCard({ post, isPriority = false }: FeedPostCardProps) {
   const canFollow = me?.id !== post.author.id && post.author.isFollowing === false;
 
   return (
-    <article className="border-b border-border pb-6">
+    <article className="flex flex-col border-b border-border pb-6">
       <header className="flex items-center gap-2 pb-3">
         <Link to={authorPath}>
           <ProfileAvatar src={post.author.avatarUrl} username={post.author.username} size={28} />
@@ -50,51 +50,58 @@ export function FeedPostCard({ post, isPriority = false }: FeedPostCardProps) {
           </>
         )}
       </header>
-
-      <button
-        type="button"
-        onClick={openPost}
-        aria-label={`Open post by ${post.author.username}`}
-        className="block w-full overflow-hidden rounded border border-border"
-        style={{ aspectRatio: ratio, backgroundColor: post.image.dominantColor }}
-      >
-        <img
-          src={post.image.medium}
-          srcSet={`${post.image.small} 480w, ${post.image.medium} 1080w, ${post.image.large} 1440w`}
-          sizes="(min-width: 1280px) 404px, (min-width: 480px) 470px, 100vw"
-          alt={post.caption || `Post by ${post.author.username}`}
-          width={post.image.width}
-          height={post.image.height}
-          loading={isPriority ? 'eager' : 'lazy'}
-          fetchPriority={isPriority ? 'high' : 'auto'}
-          decoding="async"
-          className="size-full object-cover"
-        />
-      </button>
-
-      <div className="mt-3 flex gap-4">
-        <LikeButton postId={post.id} isLiked={post.isLiked} />
-        <button type="button" onClick={openPost} aria-label="Comment" className="hover:opacity-60">
-          <img src={postCommentIcon} alt="" width={24} height={24} />
+      <div className="flex flex-1 items-center">
+        <button
+          type="button"
+          onClick={openPost}
+          aria-label={`Open post by ${post.author.username}`}
+          className="block w-full overflow-hidden rounded border border-border"
+          style={{ aspectRatio: ratio, backgroundColor: post.image.dominantColor }}
+        >
+          <img
+            src={post.image.medium}
+            srcSet={`${post.image.small} 480w, ${post.image.medium} 1080w, ${post.image.large} 1440w`}
+            sizes="(min-width: 1280px) 404px, (min-width: 480px) 470px, 100vw"
+            alt={post.caption || `Post by ${post.author.username}`}
+            width={post.image.width}
+            height={post.image.height}
+            loading={isPriority ? 'eager' : 'lazy'}
+            fetchPriority={isPriority ? 'high' : 'auto'}
+            decoding="async"
+            className="size-full object-cover"
+          />
         </button>
       </div>
+      <div>
+        <div className="mt-3 flex gap-4">
+          <LikeButton postId={post.id} isLiked={post.isLiked} />
+          <button
+            type="button"
+            onClick={openPost}
+            aria-label="Comment"
+            className="hover:opacity-60"
+          >
+            <img src={postCommentIcon} alt="" width={24} height={24} />
+          </button>
+        </div>
 
-      <p className="mt-2 font-semibold">{formatCount(post.likesCount)} likes</p>
+        <p className="mt-2 font-semibold">{formatCount(post.likesCount)} likes</p>
 
-      {post.caption && (
-        <p className="mt-1 line-clamp-2 wrap-break-word">
-          <Link to={authorPath} className="mr-1 font-semibold">
-            {post.author.username}
-          </Link>
-          {post.caption}
-        </p>
-      )}
+        {post.caption && (
+          <p className="mt-1 line-clamp-2 wrap-break-word">
+            <Link to={authorPath} className="mr-1 font-semibold">
+              {post.author.username}
+            </Link>
+            {post.caption}
+          </p>
+        )}
 
-      {post.commentsCount > 0 && (
-        <button type="button" onClick={openPost} className="mt-1 text-secondary">
-          View all comments ({formatCount(post.commentsCount)})
-        </button>
-      )}
+        {post.commentsCount > 0 && (
+          <button type="button" onClick={openPost} className="mt-1 text-secondary">
+            View all comments ({formatCount(post.commentsCount)})
+          </button>
+        )}
+      </div>
     </article>
   );
 }
