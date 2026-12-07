@@ -1,3 +1,5 @@
+export type MessageStatus = 'sending' | 'failed';
+
 export interface Message {
   id: string;
   conversationId: string;
@@ -5,6 +7,7 @@ export interface Message {
   recipientId: string;
   text: string;
   createdAt: string;
+  status?: MessageStatus;
 }
 
 export interface MessagesPage {

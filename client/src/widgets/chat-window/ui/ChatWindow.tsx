@@ -11,6 +11,7 @@ import { useInfiniteScroll } from '@/shared/lib';
 import { Spinner } from '@/shared/ui';
 import { ChatHeader } from './ChatHeader';
 import { ChatIntro } from './ChatIntro';
+import { MessageForm } from '@/features/send-message';
 
 const BOTTOM_THRESHOLD = 100;
 
@@ -116,6 +117,7 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
           })}
         </ol>
       </div>
+      <MessageForm conversationId={conversationId} senderId={me.id} />
     </section>
   );
 }
