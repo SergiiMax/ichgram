@@ -6,6 +6,7 @@ import { AuthLayout } from '../layouts/AuthLayout';
 import { RecoveryLayout } from '../layouts/RecoveryLayout';
 import { RedirectIfAuth } from './guards/RedirectIfAuth';
 import { RequireAuth } from './guards/RequireAuth';
+import { ErrorPage } from '@/pages/error';
 
 const fallback = (
   <div className="flex min-h-dvh items-center justify-center">
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
   {
     element: <AuthLayout />,
     hydrateFallbackElement: fallback,
+    errorElement: <ErrorPage />,
     children: [
       {
         element: <RedirectIfAuth />,
@@ -36,6 +38,7 @@ export const router = createBrowserRouter([
   {
     element: <RecoveryLayout />,
     hydrateFallbackElement: fallback,
+    errorElement: <ErrorPage />,
     children: [
       {
         element: <RedirectIfAuth />,
@@ -59,43 +62,49 @@ export const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     hydrateFallbackElement: fallback,
+    errorElement: <ErrorPage />,
     children: [
       {
         element: <AppLayout />,
         children: [
           {
-            path: ROUTES.homepage,
-            lazy: async () => ({ Component: (await import('@/pages/homepage')).HomePage }),
-          },
-          {
-            path: ROUTES.explore,
-            lazy: async () => ({ Component: (await import('@/pages/explore')).ExplorePage }),
-          },
-          {
-            path: ROUTES.messages,
-            lazy: async () => ({ Component: (await import('@/pages/messages')).MessagesPage }),
-          },
-          {
-            path: ROUTES.conversation,
-            lazy: async () => ({ Component: (await import('@/pages/messages')).MessagesPage }),
-          },
-          {
-            path: ROUTES.profile,
-            lazy: async () => ({ Component: (await import('@/pages/profile')).ProfilePage }),
-          },
-          {
-            path: ROUTES.editProfile,
-            lazy: async () => ({
-              Component: (await import('@/pages/edit-profile')).EditProfilePage,
-            }),
-          },
-          {
-            path: ROUTES.post,
-            lazy: async () => ({ Component: (await import('@/pages/post')).PostPage }),
-          },
-          {
-            path: '*',
-            lazy: async () => ({ Component: (await import('@/pages/not-found')).NotFoundPage }),
+            errorElement: <ErrorPage />,
+            children: [
+              {
+                path: ROUTES.homepage,
+                lazy: async () => ({ Component: (await import('@/pages/homepage')).HomePage }),
+              },
+              {
+                path: ROUTES.explore,
+                lazy: async () => ({ Component: (await import('@/pages/explore')).ExplorePage }),
+              },
+              {
+                path: ROUTES.messages,
+                lazy: async () => ({ Component: (await import('@/pages/messages')).MessagesPage }),
+              },
+              {
+                path: ROUTES.conversation,
+                lazy: async () => ({ Component: (await import('@/pages/messages')).MessagesPage }),
+              },
+              {
+                path: ROUTES.profile,
+                lazy: async () => ({ Component: (await import('@/pages/profile')).ProfilePage }),
+              },
+              {
+                path: ROUTES.editProfile,
+                lazy: async () => ({
+                  Component: (await import('@/pages/edit-profile')).EditProfilePage,
+                }),
+              },
+              {
+                path: ROUTES.post,
+                lazy: async () => ({ Component: (await import('@/pages/post')).PostPage }),
+              },
+              {
+                path: '*',
+                lazy: async () => ({ Component: (await import('@/pages/not-found')).NotFoundPage }),
+              },
+            ],
           },
         ],
       },
