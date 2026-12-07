@@ -7,7 +7,7 @@ export function MessagesPage() {
   const { conversationId } = useParams();
 
   return (
-    <div className="-mx-4 -my-6 flex h-[calc(100dvh-6.5rem)] md:h-dvh">
+    <div className="-mx-4 -my-6 flex h-[calc(100dvh-6.5rem)] md:h-[calc(100dvh-var(--spacing-footer))]">
       <div
         className={cn(
           'w-full md:block md:w-80 md:shrink-0 md:border-r md:border-border lg:w-panel',

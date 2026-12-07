@@ -1,7 +1,7 @@
 import { useDispatch } from 'react-redux';
 import { Link } from 'react-router';
 import { ROUTES } from '@/shared/config';
-import { panelToggled } from '@/shared/model';
+import { createPostOpened, panelToggled } from '@/shared/model';
 
 const LINK_CLASSES = 'hover:text-black';
 
@@ -35,7 +35,7 @@ export function Footer() {
         >
           Notifications
         </button>
-        <button type="button" className={LINK_CLASSES}>
+        <button type="button" onClick={() => dispatch(createPostOpened())} className={LINK_CLASSES}>
           Create
         </button>
       </nav>

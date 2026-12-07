@@ -91,7 +91,7 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto px-4 pb-4 [overflow-anchor:none] md:px-6"
+        className="flex flex-1 flex-col overflow-y-auto px-4 pb-4 [overflow-anchor:none] md:px-6"
       >
         {hasNextPage ? (
           <div ref={sentinelRef} className="flex justify-center py-4">
@@ -101,7 +101,7 @@ export function ChatWindow({ conversationId }: ChatWindowProps) {
           <ChatIntro user={user} />
         )}
 
-        <ol className="flex flex-col gap-2">
+        <ol className="mt-auto flex flex-col gap-2">
           {messages.map((message, index) => {
             const isMine = message.senderId === me.id;
             return (
