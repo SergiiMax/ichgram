@@ -25,6 +25,7 @@ services:
     restart: unless-stopped
 
   server:
+    image: ghcr.io/sergiimax/ichgram-server:${IMAGE_TAG:-latest}
     build: ./server
     env_file: ./server/.env
     environment:
@@ -43,6 +44,7 @@ services:
     restart: unless-stopped
 
   nginx:
+    image: ghcr.io/sergiimax/ichgram-client:${IMAGE_TAG:-latest}
     build: ./client
     ports:
       - '80:80'

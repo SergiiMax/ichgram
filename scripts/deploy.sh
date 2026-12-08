@@ -3,17 +3,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-export BUILDX_NO_DEFAULT_ATTESTATIONS=1
+echo "==> pull images (tag: ${IMAGE_TAG:-latest})"
+docker compose pull server nginx
 
-echo "==> git pull"
-git pull --ff-only
-
-echo "==> build and start"
-docker compose up -d --build --wait
+echo "==> start"
+docker compose up -d --wait
 
 echo "==> recreate nginx (pick up fresh config files)"
 docker compose up -d --force-recreate --no-deps --wait nginx
-
 
 echo "==> remove old images"
 docker image prune -f

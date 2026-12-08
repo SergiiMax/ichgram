@@ -102,3 +102,46 @@ jobs:
           provenance: false
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  deploy:
+    name: Deploy
+    needs: images
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-central-1
+      - name: Get runner IP
+        id: ip
+        run: echo "ip=$(curl -fsS https://checkip.amazonaws.com)" >> "$GITHUB_OUTPUT"
+      - name: Open SSH for this runner
+        run: >-
+          aws ec2 authorize-security-group-ingress
+          --group-id "${{ vars.AWS_SG_ID }}"
+          --protocol tcp --port 22
+          --cidr "${{ steps.ip.outputs.ip }}/32"
+      - name: Deploy over SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+          TARGET: ${{ vars.EC2_USER }}@${{ vars.EC2_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key "$TARGET" "cd ~/ichgram && git pull --ff-only && IMAGE_TAG=sha-${GITHUB_SHA::7} bash scripts/deploy.sh"
+      - name: Close SSH for this runner
+        if: always() && steps.ip.outputs.ip != ''
+        run: >-
+          aws ec2 revoke-security-group-ingress
+          --group-id "${{ vars.AWS_SG_ID }}"
+          --protocol tcp --port 22
+          --cidr "${{ steps.ip.outputs.ip }}/32"
