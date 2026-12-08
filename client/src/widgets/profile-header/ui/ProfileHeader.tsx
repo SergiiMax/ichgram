@@ -102,7 +102,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
         })}
       </ul>
 
-      <div className="col-span-2 text-sm md:col-span-1 md:mt-2">
+      <div className="col-span-2 text-sm md:col-span-1 md:mt-2 md:max-w-sm">
         {profile.fullName && <p className="font-semibold">{profile.fullName}</p>}
         {profile.bio && <ProfileBio text={profile.bio} />}
         {profile.website && (

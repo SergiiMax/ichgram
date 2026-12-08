@@ -18,7 +18,10 @@ export function ProfileBio({ text }: ProfileBioProps) {
 
   return (
     <div>
-      <p ref={textRef} className={cn('whitespace-pre-line', !isExpanded && 'line-clamp-3')}>
+      <p
+        ref={textRef}
+        className={cn('whitespace-pre-line wrap-break-word', !isExpanded && 'line-clamp-3')}
+      >
         {text}
       </p>
       {isClamped && !isExpanded && (
