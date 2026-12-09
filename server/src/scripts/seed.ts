@@ -26,10 +26,15 @@ import { z } from 'zod';
 
 const IMAGES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'seed-images');
 const PASSWORD = 'Password123';
+const DEMO_EMAIL = process.env.SEED_DEMO_EMAIL;
 const DAY = 24 * 60 * 60 * 1000;
 
 const USERS = [
-  { username: 'demo', fullName: 'Demo User', bio: 'Main demo account of ICHgram 👋' },
+  {
+    username: 'sergii.maks',
+    fullName: 'Sergii Maksymenko',
+    bio: 'Fullstack developer · creator of ICHgram 👋',
+  },
   { username: 'anna.travel', fullName: 'Anna Schmidt', bio: 'Travel & mountains 🏔️' },
   { username: 'max_foodie', fullName: 'Max Becker', bio: 'Cooking every day 🍝' },
   { username: 'lena.art', fullName: 'Lena Wagner', bio: 'Illustrator. Coffee addict ☕' },
@@ -142,7 +147,7 @@ async function createUsers(avatars: Buffer[]) {
   for (const [index, data] of USERS.entries()) {
     const user = await User.create({
       ...data,
-      email: `${data.username}@ichgram.demo`,
+      email: index === 0 && DEMO_EMAIL ? DEMO_EMAIL : `${data.username}@ichgram.demo`,
       passwordHash,
       createdAt: new Date(Date.now() - 60 * DAY),
     });
@@ -327,7 +332,7 @@ async function main() {
     logger.info(
       `Seed done: ${users.length} users, ${posts.length} posts, ${follows.length} follows, ` +
         `${likes.length} likes, ${comments.length} comments, ${notifications.length} notifications. ` +
-        `Log in as "demo" / "${PASSWORD}"`,
+        `Log in as "${demo.username}" / "${PASSWORD}"`,
     );
   } finally {
     await disconnectDB();
