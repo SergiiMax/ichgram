@@ -102,9 +102,10 @@ jobs:
           provenance: false
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
-
+  # Deploy to AWS EC2 — paused after the course (Dec 2026). Set repo variable DEPLOY_ENABLED=true to re-enable.
   deploy:
     name: Deploy
+    if: vars.DEPLOY_ENABLED == 'true'
     needs: images
     runs-on: ubuntu-latest
     permissions:

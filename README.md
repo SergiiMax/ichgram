@@ -4,8 +4,7 @@
 
 A mini-Instagram built as the final project of the IT Career Hub fullstack course: share photos, follow people, like and comment, get live notifications and chat in real time.
 
-**Live demo:** https://ichgram-social.duckdns.org
-**API docs (Swagger):** https://ichgram-social.duckdns.org/api/docs
+Live demo: the app ran on AWS EC2 from November to December 2026 (see Deployment and CI/CD). Hosting is currently paused to save cloud costs.
 
 ## Features
 
@@ -154,8 +153,9 @@ On every push to `main`, GitHub Actions (`.github/workflows/ci.yml`):
 3. **Deploys** to an AWS EC2 instance:
    - signs in to AWS with **OIDC** — no AWS keys are stored in GitHub; the IAM role can only add and remove an SSH rule in one security group
    - opens SSH for the runner's IP only, runs `scripts/deploy.sh` on the server (pull images, restart containers, health check) and always closes the port afterwards
+   - **currently paused:** the job is skipped unless the repository variable `DEPLOY_ENABLED` is set to `true`
 
-From push to an updated production takes about 2–3 minutes.
+From push to an updated production took about 2–3 minutes.
 
 **Rollback:** re-run the Deploy job of an older workflow run, or on the server run `IMAGE_TAG=sha-<commit> bash scripts/deploy.sh`.
 
